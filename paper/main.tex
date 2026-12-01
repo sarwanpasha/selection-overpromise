@@ -577,10 +577,9 @@ which the surrogate does not see.
 \label{sec:results-gap}
 
 Across the $205$ assays, $93\%$ of assay and training-fraction combinations have a
-positive shortfall. The median predicted gain is $1.091$ against a median realized gain
-of $0.748$, so the median shortfall is $0.303$ and the median fraction of the ceiling
-captured is $0.578$. The median held-out Spearman correlation is $0.691$, which is
-comparable to what supervised models report on this benchmark.
+positive shortfall. The median predicted gain is $1.091$ against $0.748$ realized, so
+the median shortfall is $0.303$ and the median share of the ceiling captured is
+$0.578$, at a median held-out Spearman correlation of $0.691$.
 
 \Cref{tab:byrho} breaks the shortfall down by surrogate accuracy, and two features
 stand out. It does not shrink as the surrogate improves, staying between $0.21$ and
@@ -599,48 +598,45 @@ assay and training-fraction cells covering $204$ assays, the Spearman correlatio
 between $\tau$ and the normalized shortfall is $-0.470$ with $p = 9.9 \times 10^{-35}$.
 Removing $\rho$ from both variables by linear regression and correlating the residuals
 gives $-0.135$ with $p = 8 \times 10^{-4}$, so the association is not a restatement of
-model quality.
+model quality. The closed form itself does better. Evaluated on the training
+measurements alone, with nothing fitted to any gap, it tracks the observed gap at
+$r = 0.71$ and forecasts the gap of a held-out assay to within $0.127$, against $0.174$
+for a rule in $\tau$ and accuracy and $0.239$ for assuming no gap, while the second
+Hermite coefficient on its own correlates at $-0.669$ where $\tau$ reaches $-0.402$.
+The index is the portable summary; the theorem is the sharper instrument.
 
-\Cref{tab:tau} and the lower panel of \cref{fig:main} show the relationship directly,
-and the upper panel shows the contrast with accuracy. The shortfall falls monotonically as
-the upper tail lengthens, from $0.298$ of the achievable gain in the most compressed
-group to $0.019$ in the most extended one. The predicted reversal appears in the last
-two rows: the proportion of cells where the surrogate underpromises rises from $0\%$ to
-$42\%$.
+\Cref{tab:tau} and the lower panel of \cref{fig:main} show this directly, the upper
+panel the contrast with accuracy. The shortfall falls monotonically as the tail
+lengthens, from $0.298$ of the achievable gain in the most compressed group to $0.019$
+in the most extended, and the predicted reversal appears at the end: cells where the
+surrogate underpromises rise from $0\%$ to $42\%$.
 
 
-Grouping assays by functional label gives the same picture in biological terms. Binding
-assays are closest to Gaussian, with median $\tau = 1.011$ and the smallest shortfall at
-$0.124$, while expression assays are the most compressed at $\tau = 0.843$ and the worst
-affected at $0.325$ \mbox{(\cref{app:class})}.
+Grouping by functional label gives the same picture in biological terms: binding assays
+are closest to Gaussian at $\tau = 1.011$ with the smallest shortfall, $0.124$, and
+expression assays the most compressed at $0.843$ and the worst affected, $0.325$
+\mbox{(\cref{app:class})}.
 
-Individual assays show the pattern more sharply. The SARS-CoV-2 spike receptor binding
-domain has the most compressed tail in the benchmark, $\tau = 0.43$, and overstates the
-achievable gain by $1.08$, which recalibration brings to $0.09$; human ACE2, with the
-longest tail at $\tau = 1.86$, underpromises at $-0.06$. \Cref{tab:named} collects
-these cases, including one instructive exception.
+Individual assays show it more sharply. The SARS-CoV-2 spike receptor binding domain,
+the most compressed tail in the benchmark at $\tau = 0.43$, overstates the achievable
+gain by $1.08$, which recalibration brings to $0.09$, while human ACE2 at $\tau = 1.86$
+underpromises \mbox{(\cref{app:named})}.
 
 
 \subsection{Neither correction family recovers gain}
 \label{sec:results-fix}
 
 \Cref{cor:monotone} says that rescaling predictions cannot change the batch, so any
-gain from the first family must come from its uncertainty term. \Cref{tab:fix}
-confirms this: against a baseline that captures $0.452$ of the achievable gain,
-\textsc{cal} is worse and the two uncertainty-aware rules move realized gain by at most
-$0.002$. The second family does change the batch, spreading a batch of $10$ over $10$
-positions where the baseline uses a median of $5$, and it still loses: every capping
-rule reduces realized gain, by $0.014$ to $0.080$ of the achievable gain, winning at
-most $23\%$ of comparisons. The baseline concentrates on those positions because that
-is where the strong variants are.
-
-Replacing greedy selection with an acquisition function does not change the picture
-either. With the ridge posterior, upper confidence bounds at one and two standard
-deviations, expected improvement, and Thompson sampling leave median gaps of $0.170$,
-$0.171$, $0.171$, and $0.085$ against $0.169$ for greedy selection, and isotonic
-recalibration removes most of the gap under each, winning on $74$ to $78\%$ of assays.
-Greedy selection also captures the largest share of the achievable gain, $0.520$
-against $0.370$ for Thompson sampling (\cref{app:acq}).
+gain from the first family must come from its uncertainty term, and \cref{tab:fix}
+confirms it: against a baseline capturing $0.452$ of the achievable gain, the
+uncertainty-aware rules move realized gain by at most $0.002$. The second family does
+change the batch, spreading $10$ picks over $10$ positions where the baseline uses a
+median of $5$, and still loses $0.014$ to $0.080$ of the achievable gain, because the
+baseline concentrates where the strong variants are. Acquisition functions do not
+change it either: upper confidence bounds, expected improvement, and Thompson sampling
+on the ridge posterior leave median gaps of $0.085$ to $0.171$ against $0.169$ for
+greedy, isotonic removes most of it under each, and greedy still captures the largest
+share of the achievable gain \mbox{(\cref{app:acq})}.
 
 
 \subsection{Simulation confirms the theory and validates the statistic}
@@ -746,17 +742,22 @@ unbiased and recalibration overshoots, raising the median absolute gap to $0.214
 training confined to the lower fitness range the rank accuracy of the surrogate
 collapses to $-0.034$, the forecast underpromises, and every correction makes it worse.
 
-\Cref{prop:tower} explains the division. It is the conditional mean under the
+\Cref{prop:tower} explains the division: it is the conditional mean under the
 distribution the batch is drawn from that is unbiased, and a calibration slice
-identifies it only when the two agree. Fitting the conditional mean on the candidates
-themselves, using fitness an experimenter would not yet have, removes the gap in every
-split, leaving $0.028$ to $0.103$. Define the calibration drift as the difference
-between the two fits on the selected batch, in units of the assay standard deviation.
-It is $0.02$ under random splits and $0.06$ with positions held out, against $-0.31$,
-$-0.69$ and $0.42$ in the other three, and across all splits its magnitude predicts how
-much recalibration helps, with Spearman correlation $-0.593$ at $p = 10^{-239}$. The
-correction is safe exactly when the calibration slice resembles the candidates, which
-is a condition a team can judge in advance.
+identifies it only when the two agree. Fitting that mean on the candidates themselves,
+using fitness an experimenter would not yet have, removes the gap in every split,
+leaving $0.028$ to $0.103$. The drift between the two fits on the selected batch, in
+assay standard deviations, is $0.02$ under random splits and $0.06$ with positions held
+out against $-0.31$, $-0.69$ and $0.42$ in the other three, and its magnitude predicts
+how much recalibration helps, at Spearman $-0.593$.
+
+That condition can be measured without spending any budget. Shrinking the correction
+toward no correction in proportion to the Kolmogorov-Smirnov distance between the
+calibration and candidate score distributions, with the shrinkage weight fitted on
+other assays, gives a median absolute gap of $0.130$ pooled over all five splits,
+against $0.177$ for always correcting and $0.181$ for never correcting. The weights it
+learns recover the pattern above without being told it, near one for random and
+multiple substitution splits and near zero where training is confined to low fitness.
 
 \begin{table}[t]
 \caption{Median absolute gap under shifted splits, normalized by the achievable gain,
@@ -794,19 +795,21 @@ and it overpromises in $17\%$. A forest prediction is an average of training res
 which is an estimate of the conditional mean, and \cref{prop:tower} says exactly that
 such a score carries no gap. Rank accuracy does not order the four: boosting has the
 lowest accuracy, $\rho = 0.26$, and the largest gap, $0.455$, while the forest sits in
-the middle at $\rho = 0.50$. Nor does a stronger surrogate help. Appending a zero-shot
-protein language model score to the ridge features \citep{hsu2022learning}, using the
-ESM-2 \citep{lin2023evolutionary}, TranceptEVE, SaProt, and ProSST scores distributed
-with ProteinGym, raises $\rho$ from $0.61$ to between $0.68$ and $0.69$ and raises the
-median gap from $0.166$ to between $0.21$ and $0.25$, while isotonic recalibration
-brings every one of them to about $0.10$.
+the middle at $\rho = 0.50$. Nor do stronger surrogates order it. Appending a
+zero-shot protein language model score to the ridge features
+\citep{hsu2022learning}, using the ESM-2 \citep{lin2023evolutionary}, TranceptEVE,
+SaProt, and ProSST scores distributed with ProteinGym, raises $\rho$ from $0.61$ to
+between $0.68$ and $0.69$ and raises the median gap to between $0.21$ and $0.25$, while
+regressing on ESM-2 residue representations at the mutated site raises $\rho$ to $0.67$
+and lowers it to $0.094$. That regressor is the closest of our models to a conditional
+mean of fitness given its features, and it is also the one with the smallest gap, yet
+it still overpromises on $83\%$ of assays and isotonic recalibration halves it again,
+to $0.052$. Across these models accuracy spans $0.26$ to $0.69$ and the median gap
+spans $-0.015$ to $0.455$, in no particular order.
 
-Taking $G_{\!f}$ as each assay's empirical quantile function and $\rho_\star$ from the
-observed $\rho$ through \cref{lem:rho}, with nothing fitted to the gaps, the closed
-form correlates with the observed gap at $r = 0.71$ and matches its sign in $79\%$ of
-cells. Iterating does not close it either: over $3$ design rounds, each feeding its
-measured batch back into training, the median gap falls from $0.222$ to $0.150$ while
-$89\%$ of assays still overpromise.
+Iterating does not close it either: over $3$ design rounds, each feeding its measured
+batch back into training, the median gap falls from $0.222$ to $0.150$ while $89\%$ of
+assays still overpromise.
 
 The same pattern appears outside protein fitness. Across superconductor critical
 temperature, small-molecule solubility, two aquatic toxicity endpoints, and
@@ -820,10 +823,8 @@ cuts the pooled mean absolute gap from $0.385$ to $0.107$
 The results separate two questions that design practice usually treats as one: how good
 the batch is, and how good the model says it is. \Cref{cor:monotone} makes the
 separation exact, since a monotone rescaling moves the second without touching the
-first, and the experiments bear it out: rescaling rules leave realized gain unchanged
-and the one family that does change the batch makes it worse. Effort spent correcting
-the forecast is well spent; effort spent reordering the library on the same surrogate
-scores is not.
+first, and the experiments bear it out. Effort spent correcting the forecast is well
+spent; effort spent reordering the library on the same scores is not.
 
 A surrogate with held-out correlation near $0.85$ still delivers about three quarters
 of what it promises, so budgeting a campaign on the predicted gain overstates progress
@@ -832,11 +833,9 @@ lets a team estimate from pilot measurements.
 
 One feature is not explained by \cref{eq:main} alone. The theory makes the gap grow
 with accuracy for a fixed shape, while \cref{tab:byrho} is nearly flat above
-$\rho = 0.5$, and \cref{sec:results-form} leaves real assays with roughly $0.08$ more
-gap near $\tau = 1$. Fitting the score on limited measurements is the natural
-candidate, since the mean absolute gap falls from $0.280$ to $0.214$ as the training
-fraction rises from $0.1$ to $0.6$ while the theoretical term is unchanged
-\mbox{(\cref{app:finite})}.
+$\rho = 0.5$. Fitting the score on limited measurements is the natural candidate, since
+the mean absolute gap falls from $0.280$ to $0.214$ as the training fraction rises from
+$0.1$ to $0.6$ while the theoretical term is unchanged \mbox{(\cref{app:finite})}.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1235,10 +1234,10 @@ the pipeline unchanged and only the features differing. Across $105$ dataset and
 combinations every domain overpromises, with median gaps from $+0.01$ to $+1.28$, and
 isotonic recalibration cuts the pooled mean absolute gap from $0.385$ to $0.107$ at
 $p = 2 \times 10^{-5}$, improving four of the five. Only the sign of the gap carries
-across domains, not its ordering by $\tau$ \mbox{(\cref{app:domains})}.
+across domains, not its ordering by $\tau$.
 
-\Cref{tab:domains} reports the four additional datasets of
-\cref{app:domains}, each the median over training fractions, seeds and budgets.
+\Cref{tab:domains} reports the five datasets, each the median over training fractions,
+seeds and budgets.
 Superconductor critical temperatures come from the UCI superconductivity set, solubility
 from the Delaney set using its six physical descriptors only, with its precomputed
 solubility prediction excluded so that no model output enters the features, the two
@@ -1310,8 +1309,11 @@ nearest neighbors & 0.31 & $+0.158$ & 0.196 & 0.160 & 89.6\% \\
 
 \begin{table}[ht]
 \caption{Surrogates built on zero-shot protein language model scores, alone after a
-fitted linear map or appended to the ridge features, and split-conformal forecast rules
-for the ridge surrogate. Mean absolute gap before and after isotonic recalibration.}
+fitted linear map or appended to the ridge features, a ridge on ESM-2 residue
+representations at the mutated site, and split-conformal forecast rules for the ridge
+surrogate. Mean absolute gap before and after isotonic recalibration. The embedding
+regressor is more accurate than the ridge and has a smaller gap; the augmented models
+are more accurate and have larger ones.}
 \label{tab:sota}
 \vskip 0.1in
 \begin{center}
@@ -1325,6 +1327,7 @@ ridge + ESM-2       & 0.68 & $0.214$ & 0.330 & 0.093 \\
 ridge + ProSST      & 0.69 & $0.216$ & 0.294 & 0.103 \\
 ridge + SaProt      & 0.68 & $0.210$ & 0.337 & 0.098 \\
 ridge + TranceptEVE & 0.69 & $0.247$ & 0.367 & 0.090 \\
+ESM-2 embeddings    & 0.67 & $0.094$ & 0.163 & 0.074 \\
 ESM-2 alone         & 0.49 & $0.292$ & 0.335 & 0.167 \\
 ProSST alone        & 0.52 & $0.263$ & 0.458 & 0.259 \\
 SaProt alone        & 0.50 & $0.235$ & 0.331 & 0.155 \\
@@ -1426,6 +1429,89 @@ Thompson sampling    & $0.085$ & $0.027$ & $0.370$ & $76\%$ \\
 \end{center}
 \vskip -0.1in
 \end{table}
+
+\subsection{Forecasting the gap, shrinking the correction, and intervals}
+\label{app:forecast}
+
+\Cref{tab:spectrum} compares the statistics of \cref{sec:results-tau} by
+leave-one-assay-out forecasting over $202$ assays and $1650$ cells: a linear rule in
+each feature set is fitted on the other assays and used to predict the held-out one.
+The closed form is evaluated on the training measurements, with $\rho_\star$ obtained
+from the observed $\rho$ through \cref{lem:rho}, so nothing is fitted to any gap.
+
+\begin{table}[ht]
+\caption{Leave-one-assay-out mean absolute error of a gap forecast, by the statistics
+it is allowed to use. Every statistic is available before the budget is spent.}
+\label{tab:spectrum}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{lr}
+\toprule
+statistics & error \\
+\midrule
+assume no gap                          & $0.239$ \\
+accuracy                               & $0.190$ \\
+$\log \tau$, accuracy                  & $0.174$ \\
+$c_2 \ldots c_8$, accuracy             & $0.146$ \\
+closed form, accuracy                  & $0.127$ \\
+closed form, $\log \tau$, accuracy     & $0.125$ \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+The shrinkage rule of \cref{sec:results-shift} forecasts
+$\lambda\, \hat{m}(\yhat) + (1-\lambda)\, \yhat$, which is increasing in $\yhat$ for
+every $\lambda \in [0,1]$ and so leaves the batch untouched. \Cref{tab:lambda} gives
+the median absolute gap at five weights, and the weight that does best tracks the
+drift. Choosing it leave-one-assay-out from the Kolmogorov-Smirnov distance between the
+calibration and candidate scores gives $0.130$ pooled over the five splits, against
+$0.141$ for the fraction of the batch scoring beyond every calibration point, $0.147$
+for the mean score shift and for the shift at the top of the batch, $0.177$ for always
+correcting, and $0.181$ for never correcting. Enlarging the calibration slice helps a
+little and then stops: on random splits the median absolute gap is $0.072$, $0.066$,
+$0.060$, and $0.058$ at $10\%$, $20\%$, $30\%$, and $45\%$ of the training data.
+Measuring the gap in units of the assay's own standard deviation rather than the
+achievable gain gives the same picture, $0.252$ for the reported score against $0.074$
+after recalibration, so the conclusions do not rest on the ceiling.
+
+\begin{table}[ht]
+\caption{Median absolute gap against the shrinkage weight $\lambda$, where $0$ leaves
+the reported score alone and $1$ applies the full conditional-mean correction.}
+\label{tab:lambda}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrrrr}
+\toprule
+split & $0$ & $0.25$ & $0.50$ & $0.75$ & $1$ \\
+\midrule
+random               & $0.163$ & $0.139$ & $0.109$ & $0.089$ & $0.060$ \\
+positions held out   & $0.207$ & $0.181$ & $0.157$ & $0.132$ & $0.136$ \\
+amino acids held out & $0.164$ & $0.126$ & $0.121$ & $0.149$ & $0.214$ \\
+low fitness only     & $0.151$ & $0.157$ & $0.184$ & $0.212$ & $0.261$ \\
+singles to multiples & $1.285$ & $1.238$ & $1.190$ & $1.109$ & $1.032$ \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+An interval for the realized gain is harder than a point forecast. Resampling the
+calibration slice to simulate batches at the same selection fraction, and taking
+quantiles of the resulting forecast errors, covers $42\%$ of assays at a nominal
+$80\%$ and $59\%$ at a nominal $90\%$; a normal interval from per-candidate residuals
+reaches $58\%$ and $72\%$ with intervals about half again as wide. Neither is valid,
+and the reason is the subject of \cref{sec:results-shift}: what remains after
+recalibration is a systematic difference between the calibration slice and the
+candidates rather than sampling noise, so resampling inside the slice cannot see it.
+Coverage also falls as the tail extends, from $66\%$ for $\tau$ below $0.8$ to $47\%$
+above $1.1$. A calibrated interval therefore needs a model of the drift itself, which
+the shrinkage rule supplies only in expectation.
 
 \subsection{Full theory and simulation comparison}
 \label{app:fulltheory}
