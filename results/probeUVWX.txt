@@ -1,0 +1,60 @@
+Four experiments answering the remaining reviewer requests. Assay-level medians,
+gap normalized by the achievable gain, values scaled by 1000 in the raw output.
+
+PROBE U  Is there a tighter statistic than tau? (202 assays, 1650 cells)
+Leave-one-assay-out mean absolute error of a forecast fitted on the other assays:
+  assume no gap                     0.239
+  accuracy alone                    0.190
+  log tau and accuracy              0.174   <- the rule in the paper
+  closed form and accuracy          0.127   <- the theorem itself
+  Hermite c2..c8 and accuracy       0.146
+  closed form, log tau, accuracy    0.125
+Spearman with the gap: log tau -0.402, closed form +0.651, c2 -0.669, c4 +0.599.
+Answer: yes. The closed form of the theorem, evaluated on training fitness alone,
+forecasts the gap far better than tau, and c2 alone beats tau as a correlate.
+
+PROBE W  A protein language model embedding regressor (202 assays)
+ESM-2 650M residue state at the mutated site, plus mutant and wild-type identity.
+  rank accuracy            0.665   (ridge on descriptors: 0.61)
+  median gap               0.094   (ridge: 0.170)
+  median absolute gap      0.107   (ridge: 0.170)
+  mean absolute gap        0.163   (ridge: 0.238)
+  after isotonic           0.052 median, 0.074 mean absolute
+  isotonic beats reported  65 percent of assays, log10 p -11
+  assays that overpromise  83 percent
+This contradicts the sentence now in the paper that a stronger surrogate raises the
+gap. Accuracy rose and the gap fell. It confirms the deeper claim instead: the gap
+tracks how far the score is from a conditional mean, not how accurate it is.
+
+PROBE X  A correction that knows when not to correct (2565 cells, five splits)
+Median absolute gap by shrinkage weight, 0 is no correction and 1 is full isotonic:
+  split   0.00   0.25   0.50   0.75   1.00     best weight
+  rand   0.163  0.139  0.109  0.089  0.060        1.00
+  pos    0.207  0.181  0.157  0.132  0.136        0.75
+  aa     0.164  0.126  0.121  0.149  0.214        0.50
+  low    0.151  0.157  0.184  0.212  0.261        0.00
+  multi  1.285  1.238  1.190  1.109  1.032        1.00
+Choosing the weight leave-one-assay-out from a statistic available before any
+candidate is measured, pooled over all five splits:
+  Kolmogorov-Smirnov distance   0.130   <- best
+  fraction beyond calibration   0.141
+  mean score shift              0.147
+  top-of-batch shift            0.147
+  always isotonic               0.177
+  never correct                 0.181
+Calibration slice size on random splits: 0.10 -> 0.072, 0.20 -> 0.066,
+0.30 -> 0.060, 0.45 -> 0.058. The default of 0.30 is near the flat part.
+Gap in units of the assay standard deviation, random splits: reported 0.252,
+isotonic 0.074, so the finding does not depend on normalizing by the ceiling.
+
+PROBE V  An interval for realized gain (202 assays, 1509 cells)
+  nominal 80: batch-level interval covers 42 percent, width 0.156
+              per-candidate interval covers 58 percent, width 0.229
+  nominal 90: batch-level covers 59 percent, width 0.200
+              per-candidate covers 72 percent, width 0.294
+  coverage at 90 by tail compression: 66 percent for tau below 0.8, 55 percent in
+  the middle, 47 percent for tau above 1.1
+Both constructions undercover, and the batch-level one undercovers more. The error
+left after recalibration is systematic rather than sampling noise, so resampling
+inside the calibration slice cannot see it. This is the same quantity the drift
+diagnostic measures, and it is why the adaptive rule of probe X works.
