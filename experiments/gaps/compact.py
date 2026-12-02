@@ -148,10 +148,73 @@ def h():
              int(round(np.log10(p_))) if np.isfinite(p_) and p_ > 0 else -999])
     line('Hover_pct', [int(round(100 * float((s[r] > 0).mean()))) for r in rules])
 
+
+def loso():
+    """Does the adaptive rule generalize to a kind of shift it never saw?
+
+    fit_lambda in probeX holds out one assay at a time but trains on every split type,
+    so the rule has seen the regime it is tested in. This holds out a whole split type:
+    the proxy-to-weight mapping is fitted on four of them and scored on the fifth.
+    """
+    if not os.path.exists('probeX.csv'): return
+    d = pd.read_csv('probeX.csv'); d = d[d.ceiling.abs() > 1e-9]
+    d = d[d.cfrac == 0.30]
+    cell = d.groupby(['assay', 'mode', 'K'], as_index=False).median(numeric_only=True)
+    lams = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
+    cols = ['fc_%03d' % int(l * 100) for l in lams]
+    print('=== LOSO adaptive rule ===', flush=True)
+    for proxy in ('ks', 'beyond', 'mshift', 'topshift'):
+        rows = []
+        for held in cell['mode'].unique():
+            tr = cell[cell['mode'] != held]
+            te = cell[cell['mode'] == held]
+            if len(tr) < 50 or len(te) == 0:
+                continue
+            v = tr[proxy].dropna()
+            qs = np.quantile(v, [1/3, 2/3]) if len(v) else [0.0, 0.0]
+            best = {}
+            for b in range(3):
+                lo = -np.inf if b == 0 else qs[b - 1]
+                hi = np.inf if b == 2 else qs[b]
+                sl = tr[(tr[proxy] > lo) & (tr[proxy] <= hi)]
+                if len(sl) < 10:
+                    best[b] = 1.0; continue
+                sc = [np.mean(np.abs((sl[c] - sl.realized) / sl.ceiling)) for c in cols]
+                best[b] = float(lams[int(np.argmin(sc))])
+            e_ad, e_iso, e_raw = [], [], []
+            for _, r in te.iterrows():
+                x = r[proxy]
+                b = 0 if not np.isfinite(x) or x <= qs[0] else (1 if x <= qs[1] else 2)
+                c = 'fc_%03d' % int(best[b] * 100)
+                e_ad.append(abs((r[c] - r.realized) / r.ceiling))
+                e_iso.append(abs((r['fc_100'] - r.realized) / r.ceiling))
+                e_raw.append(abs((r['fc_000'] - r.realized) / r.ceiling))
+            rows.append((held, m1000(e_ad), m1000(e_iso), m1000(e_raw), len(e_ad)))
+        for held, a, i_, r_, n in rows:
+            print('LOSO_%s_%s adapt %d iso %d raw %d n %d' % (proxy, held, a, i_, r_, n), flush=True)
+        if rows:
+            print('LOSO_%s_mean adapt %d iso %d raw %d' % (proxy,
+                  int(round(np.mean([x[1] for x in rows]))),
+                  int(round(np.mean([x[2] for x in rows]))),
+                  int(round(np.mean([x[3] for x in rows])))), flush=True)
+
+def z():
+    if not os.path.exists('probeZ.csv'): return
+    d = pd.read_csv('probeZ.csv'); d = d[d.ceiling.abs() > 1e-9]
+    print('ORDER Z lambdas: 0 0.5 1', flush=True)
+    for mode, m in d.groupby('mode'):
+        cell = m.groupby(['assay', 'K'], as_index=False).median(numeric_only=True)
+        a = cell.groupby('assay', as_index=False).median(numeric_only=True)
+        print('=== Z %s assays %d rho %d ===' % (mode, len(a), m1000(a.spearman)), flush=True)
+        line('Zmed_' + mode, [m1000((a['fc_%03d' % c] - a.realized) / a.ceiling)
+                              for c in (0, 50, 100)])
+        line('Zabs_' + mode, [m1000(((a['fc_%03d' % c] - a.realized) / a.ceiling).abs())
+                              for c in (0, 50, 100)])
+
 if __name__ == '__main__':
     print('ORDER rules: raw lin iso cviso tailiso', flush=True)
     print('S_<acq>: raw_med iso_med lin_med captured win% log10p', flush=True)
-    for f in (q, h, r, s_, t):
+    for f in (q, h, r, s_, t, loso, z):
         try: f()
         except Exception as e: print('FAIL', f.__name__, type(e).__name__, e, flush=True)
     print('COMPACT_DONE', flush=True)
