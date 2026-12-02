@@ -145,11 +145,11 @@ Our contributions are as follows.
 
 \begin{itemize}
 \item We separate selection from misspecification. A conditional-mean forecast is
-unbiased under any score-based selection (\cref{prop:tower}), which is the
+unbiased under any score-based selection (Proposition~\ref{prop:tower}), which is the
 auto-calibration property and not new, and on that premise the gap of a calibrated
-score has a closed form (\cref{thm:main}). It is exactly $0$ at every accuracy when fitness is Gaussian
-(\cref{cor:gaussian}) and tends to a nonzero constant as accuracy approaches a perfect
-ranking (\cref{cor:saturation}).
+score has a closed form (Theorem~\ref{thm:main}). It is exactly $0$ at every accuracy when fitness is Gaussian
+(Corollary~\ref{cor:gaussian}) and tends to a nonzero constant as accuracy approaches a perfect
+ranking (Corollary~\ref{cor:saturation}).
 \item We define a scale-free index of upper-tail compression, computable before any
 model is fit, that predicts the size and sign of the gap and forecasts it on held-out
 assays better than trusting the surrogate.
@@ -224,7 +224,7 @@ pattern and show that it does not disappear as the surrogate improves.
 That estimates conditioned on being extreme are biased is classical. In decision
 analysis it is the optimizer's curse: ranking alternatives by unbiased value estimates
 and acting on the best leaves one disappointed on average, and the remedy is to replace
-each estimate by its posterior mean \citep{smith2006optimizer}. \Cref{prop:tower} is
+each estimate by its posterior mean \citep{smith2006optimizer}. Proposition~\ref{prop:tower} is
 that remedy stated for model-guided design, and we present it as the premise that makes
 the rest of the analysis precise rather than as a new result.
 In genetics the effect is known as the winner's curse: effect sizes for variants
@@ -354,7 +354,7 @@ between $\yhat$ and $y$ is
 
 Spearman correlation is invariant to strictly increasing transforms of either argument,
 so it may be computed on $(z,u)$ directly, where it is the classical Gaussian value.
-\Cref{lem:rho} is what allows the theory to be evaluated at an accuracy a practitioner
+Lemma~\ref{lem:rho} is what allows the theory to be evaluated at an accuracy a practitioner
 can read off a leaderboard: the median held-out accuracy in our experiments,
 $\rho = 0.691$, corresponds to $\rho_\star = 0.708$.
 
@@ -382,7 +382,7 @@ $\Exp[y_i \mid \yhat_i,\, i \in \mathcal{S}] = \Exp[y_i \mid \yhat_i] = m(\yhat_
 Each summand therefore has zero conditional expectation, and averaging preserves this.
 \end{proof}
 
-\Cref{prop:tower} holds for every selection fraction, including arbitrarily extreme
+Proposition~\ref{prop:tower} holds for every selection fraction, including arbitrarily extreme
 ones, so conditioning on a high-scoring region cannot by itself create a gap. The gap
 observed in practice must therefore come from the reported value differing from
 $m(\yhat)$. Surrogates are fit and benchmarked for rank accuracy and their outputs are
@@ -448,7 +448,7 @@ Let $\phi$ be any strictly increasing function and replace $\yhat$ by $\phi(\yha
 The selected set $\mathcal{S}$ is unchanged, so the realized gain $G$ is unchanged.
 \end{corollary}
 
-\Cref{cor:monotone} separates two things that are easily conflated. Recalibration can
+Corollary~\ref{cor:monotone} separates two things that are easily conflated. Recalibration can
 repair the forecast $\hat{G}$, and it should, but it cannot improve the batch. Any
 method that hopes to raise realized gain must change the ordering, which requires
 information beyond a monotone function of the surrogate score.
@@ -626,7 +626,7 @@ underpromises \mbox{(\cref{app:named})}.
 \subsection{Neither correction family recovers gain}
 \label{sec:results-fix}
 
-\Cref{cor:monotone} says that rescaling predictions cannot change the batch, so any
+Corollary~\ref{cor:monotone} says that rescaling predictions cannot change the batch, so any
 gain from the first family must come from its uncertainty term, and \cref{tab:fix}
 confirms it: against a baseline capturing $0.452$ of the achievable gain, the
 uncertainty-aware rules move realized gain by at most $0.002$. The second family does
@@ -646,13 +646,13 @@ Real assays cannot test the theory's null, because no assay is exactly Gaussian,
 sweep fitness shape directly. For a linear $G_{\!f}$, a saturating one, a bimodal one
 that mimics the dead and functional clusters typical of deep mutational scanning, and
 one with an extended upper tail, \cref{eq:main} truncated at $k = 8$ agrees with direct
-simulation to within $1$ to $3\%$, and the linear shape reproduces \cref{cor:gaussian}
+simulation to within $1$ to $3\%$, and the linear shape reproduces Corollary~\ref{cor:gaussian}
 to simulation precision (\cref{app:fulltheory}). Sweeping shape continuously, with $y = \sinh(\operatorname{arcsinh}(z) /
 \delta)$ for $\delta$ from $0.6$ to $3.0$ at accuracies $\rho$ from $0.5$ to $0.9$, \cref{fig:synth}
-shows the gap crossing zero at $\tau = 1$, as \cref{cor:gaussian}
+shows the gap crossing zero at $\tau = 1$, as Corollary~\ref{cor:gaussian}
 requires, running from $-0.125$ at $\tau = 1.59$ to $+0.129$ at $\tau = 0.75$, and
 growing with accuracy from $0.049$ at $\rho = 0.5$ to $0.151$ at $\rho = 0.9$, which is
-\cref{cor:saturation} in numbers. Across twelve unrelated distributions the rank
+Corollary~\ref{cor:saturation} in numbers. Across twelve unrelated distributions the rank
 correlation between $\tau$ and the median gap is $-0.909$ at $p = 4.2 \times 10^{-5}$,
 and under a hard upper ceiling the forecast overstates by $1.10$, more than the entire
 achievable gain (\cref{app:shapes}).
@@ -670,12 +670,12 @@ statistic is genuinely available in advance.
 \subsection{Estimating the conditional mean repairs the forecast}
 \label{sec:results-condmean}
 
-\Cref{prop:tower} says the gap would vanish if the reported value were the conditional
+Proposition~\ref{prop:tower} says the gap would vanish if the reported value were the conditional
 mean, so the direct test is to estimate that conditional mean and see whether it does.
 We fit four estimators of $m(\yhat)$ on a held-out slice of the training data only: a
 linear regression of fitness on the score, isotonic regression, a binned conditional
 mean, and Efron's Tweedie correction \citep{efron2011tweedie}. The first three are
-monotone, so by \cref{cor:monotone} they leave the batch and the realized gain exactly
+monotone, so by Corollary~\ref{cor:monotone} they leave the batch and the realized gain exactly
 as they were and alter only the number attached to it.
 
 \Cref{tab:condmean} reports the outcome over $202$ assays, aggregating within an assay
@@ -719,14 +719,14 @@ isotonic       & $\phantom{-}0.054$ & $0.088$ & $80\%$ & $10^{-21}$ \\
 
 Tweedie need not be monotone, so it can also reorder candidates; used that way it
 moves realized gain by a median of $-0.637$ and wins in $0.5\%$ of cells, as
-\cref{cor:monotone} leads one to expect of a rule that perturbs an ordering without
+Corollary~\ref{cor:monotone} leads one to expect of a rule that perturbs an ordering without
 adding information.
 
 \subsection{The correction under distribution shift}
 \label{sec:results-shift}
 
 Random splits leave the candidates exchangeable with the calibration slice, which is
-the condition \cref{prop:tower} needs. Campaigns extrapolate, so we repeat the
+the condition Proposition~\ref{prop:tower} needs. Campaigns extrapolate, so we repeat the
 experiment on four shifted splits: positions held out, so that every candidate mutates
 an unmeasured site; mutant amino acids held out; training confined to the lower $60\%$
 of the fitness range; and training on single substitutions with candidates carrying two
@@ -742,7 +742,7 @@ unbiased and recalibration overshoots, raising the median absolute gap to $0.214
 training confined to the lower fitness range the rank accuracy of the surrogate
 collapses to $-0.034$, the forecast underpromises, and every correction makes it worse.
 
-\Cref{prop:tower} explains the division: it is the conditional mean under the
+Proposition~\ref{prop:tower} explains the division: it is the conditional mean under the
 distribution the batch is drawn from that is unbiased, and a calibration slice
 identifies it only when the two agree. Fitting that mean on the candidates themselves,
 using fitness an experimenter would not yet have, removes the gap in every split,
@@ -794,7 +794,7 @@ We refit every split with a random forest, gradient boosting, and nearest neighb
 (\cref{tab:surrogates}). Ridge, boosting, and nearest neighbors overpromise in $86\%$,
 $99.8\%$, and $90\%$ of cells. The random forest does not: its median gap is $-0.015$
 and it overpromises in $17\%$. A forest prediction is an average of training responses,
-which is an estimate of the conditional mean, and \cref{prop:tower} says exactly that
+which is an estimate of the conditional mean, and Proposition~\ref{prop:tower} says exactly that
 such a score carries no gap. Rank accuracy does not order the four: boosting has the
 lowest accuracy, $\rho = 0.26$, and the largest gap, $0.455$, while the forest sits in
 the middle at $\rho = 0.50$. Nor do stronger surrogates order it. Appending a
@@ -823,7 +823,7 @@ cuts the pooled mean absolute gap from $0.385$ to $0.107$
 \label{sec:discussion}
 
 The results separate two questions that design practice usually treats as one: how good
-the batch is, and how good the model says it is. \Cref{cor:monotone} makes the
+the batch is, and how good the model says it is. Corollary~\ref{cor:monotone} makes the
 separation exact, since a monotone rescaling moves the second without touching the
 first, and the experiments bear it out. Effort spent correcting the forecast is well
 spent; effort spent reordering the library on the same scores is not.
@@ -873,7 +873,7 @@ that apply to protein engineering research.
 \subsection{The Hermite reproducing identity}
 \label{app:mehler}
 
-The step used in the proof of \cref{thm:main} is that for $z \mid u \sim
+The step used in the proof of Theorem~\ref{thm:main} is that for $z \mid u \sim
 \Normal(\rho_\star u, 1-\rho_\star^2)$,
 \begin{equation}
 \Exp\!\left[\He_k(z) \mid u\right] = \rho_\star^{\,k}\,\He_k(u).
@@ -891,7 +891,7 @@ powers of $t$.
 
 The gains in \cref{eq:predgain} and \cref{eq:realgain} both subtract the same reference
 level $b$, so $S = \hat{G} - G$ does not depend on $b$. This is why
-\cref{thm:main} can be stated without reference to how the baseline is chosen, and why
+Theorem~\ref{thm:main} can be stated without reference to how the baseline is chosen, and why
 the empirical shortfall is insensitive to replacing the training median by the
 wild-type fitness.
 
@@ -908,14 +908,14 @@ discrepancy at $\rho_\star = 0.85$ from $0.026$ to $0.014$.
 \subsection{A bound on the finite-sample term}
 \label{app:finite}
 
-\Cref{thm:main} describes a population score. A fitted score carries estimation noise,
+Theorem~\ref{thm:main} describes a population score. A fitted score carries estimation noise,
 and \cref{sec:discussion} notes that the measured gap exceeds the closed form near
 $\tau = 1$. The following bounds the extra term.
 
 \begin{proposition}[Finite-sample inflation]
 \label{prop:finite}
 Let the reported score be $\yhat + \varepsilon$, where $\yhat$ is the population score
-of \cref{thm:main} and the estimation noise $\varepsilon$ has mean zero, variance
+of Theorem~\ref{thm:main} and the estimation noise $\varepsilon$ has mean zero, variance
 $\sigma_n^2$, and is drawn independently of the candidate. For any batch $\mathcal{S}$
 of $K$ candidates out of $N$, with $q = K/N$,
 \begin{equation}
@@ -1212,7 +1212,7 @@ isotonic's $0.026$ under a hard ceiling. Restricting the cross-validation object
 the top $1\%$ of scores fixes this and yields the lowest mean absolute gap of any rule
 we tried, $0.066$ against $0.069$ for isotonic and $0.320$ for the reported score, with
 a median gap of zero to four decimal places. The learned weight is interpretable,
-rising from $0.24$ under Gaussian fitness, where \cref{cor:gaussian} says there is
+rising from $0.24$ under Gaussian fitness, where Corollary~\ref{cor:gaussian} says there is
 nothing to correct, to $1.00$ under a hard ceiling. Against isotonic the difference is
 not significant cell by cell ($p = 0.22$); the gain is in avoiding large errors rather
 than in winning more often.
@@ -1397,7 +1397,7 @@ $\ge 1.40$     & 165 & $0.021$ & $-0.021$ \\
 \Cref{tab:acq} gives the acquisition comparison of \cref{sec:results-fix} over $202$
 assays on identical splits, with the ridge posterior supplying the predictive standard
 deviation. Thompson sampling selects a less concentrated batch, which both lowers the
-share of the achievable gain it captures and reduces the gap, as \cref{thm:main}
+share of the achievable gain it captures and reduces the gap, as Theorem~\ref{thm:main}
 implies for a selection that reaches less far into the tail.
 
 For the shifted splits of \cref{sec:results-shift}, the positions and amino acids are
@@ -1439,7 +1439,7 @@ Thompson sampling    & $0.085$ & $0.027$ & $0.370$ & $76\%$ \\
 leave-one-assay-out forecasting over $202$ assays and $1650$ cells: a linear rule in
 each feature set is fitted on the other assays and used to predict the held-out one.
 The closed form is evaluated on the training measurements, with $\rho_\star$ obtained
-from the observed $\rho$ through \cref{lem:rho}, so nothing is fitted to any gap.
+from the observed $\rho$ through Lemma~\ref{lem:rho}, so nothing is fitted to any gap.
 
 \begin{table}[ht]
 \caption{Leave-one-assay-out mean absolute error of a gap forecast, by the statistics
