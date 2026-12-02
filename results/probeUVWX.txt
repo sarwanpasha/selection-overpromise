@@ -58,3 +58,26 @@ Both constructions undercover, and the batch-level one undercovers more. The err
 left after recalibration is systematic rather than sampling noise, so resampling
 inside the calibration slice cannot see it. This is the same quantity the drift
 diagnostic measures, and it is why the adaptive rule of probe X works.
+
+LEAVE-ONE-SPLIT-TYPE-OUT test of the adaptive rule (added later)
+probeX's fit_lambda holds out one assay at a time but trains on every split type, so
+the rule has already seen the regime it is scored in. Holding out a whole split type
+instead, with the proxy-to-weight mapping fitted on the other four:
+
+held out        adaptive  isotonic  raw    n
+amino acids        0.165     0.212  0.158  594
+low fitness        0.185     0.261  0.159  594
+positions          0.143     0.133  0.209  594
+random             0.084     0.055  0.159  594
+multiples          1.269     1.039  1.314  189
+mean over splits   0.369     0.350  0.340
+
+Reading: transferring to an unseen kind of shift, the rule beats always correcting on
+the two splits where correcting hurts, and loses to it on the three where correcting is
+right. The mean is dominated by the multiple substitution split, where it is clearly
+worse. The 0.130 against 0.177 figure in the paper is the leave-one-assay-out number,
+which assumes the practitioner can calibrate on assays spanning the shift regimes.
+Both numbers belong in the paper.
+
+The 'beyond' proxy is worse than the KS distance under transfer: 0.212 for amino acids
+and 0.236 for low fitness against 0.165 and 0.185.
