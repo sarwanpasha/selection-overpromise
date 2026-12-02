@@ -755,9 +755,11 @@ That condition can be measured without spending any budget. Shrinking the correc
 toward no correction in proportion to the Kolmogorov-Smirnov distance between the
 calibration and candidate score distributions, with the shrinkage weight fitted on
 other assays, gives a median absolute gap of $0.130$ pooled over all five splits,
-against $0.177$ for always correcting and $0.181$ for never correcting. The weights it
-learns recover the pattern above without being told it, near one for random and
-multiple substitution splits and near zero where training is confined to low fitness.
+against $0.177$ for always correcting and $0.181$ for never correcting, and the weights
+it learns recover the pattern above without being told it. Fitting the weight on four
+split types and testing on the fifth separates the cases: it improves on always
+correcting exactly where correcting hurts, and costs a little where correcting is right
+\mbox{(\cref{app:forecast})}.
 
 \begin{table}[t]
 \caption{Median absolute gap under shifted splits, normalized by the achievable gain,
@@ -802,10 +804,10 @@ SaProt, and ProSST scores distributed with ProteinGym, raises $\rho$ from $0.61$
 between $0.68$ and $0.69$ and raises the median gap to between $0.21$ and $0.25$, while
 regressing on ESM-2 residue representations at the mutated site raises $\rho$ to $0.67$
 and lowers it to $0.094$. That regressor is the closest of our models to a conditional
-mean of fitness given its features, and it is also the one with the smallest gap, yet
-it still overpromises on $83\%$ of assays and isotonic recalibration halves it again,
-to $0.052$. Across these models accuracy spans $0.26$ to $0.69$ and the median gap
-spans $-0.015$ to $0.455$, in no particular order.
+mean given its features and also the one with the smallest gap, yet it still
+overpromises on $83\%$ of assays, and recalibration halves it again to $0.052$. Across
+these models accuracy spans $0.26$ to $0.69$ and the median gap $-0.015$ to $0.455$, in
+no particular order.
 
 Iterating does not close it either: over $3$ design rounds, each feeding its measured
 batch back into training, the median gap falls from $0.222$ to $0.150$ while $89\%$ of
@@ -827,9 +829,9 @@ first, and the experiments bear it out. Effort spent correcting the forecast is 
 spent; effort spent reordering the library on the same scores is not.
 
 A surrogate with held-out correlation near $0.85$ still delivers about three quarters
-of what it promises, so budgeting a campaign on the predicted gain overstates progress
-per round by a margin that does not shrink as models improve and that \cref{eq:tau}
-lets a team estimate from pilot measurements.
+of what it promises, so budgeting on predicted gain overstates progress per round by a
+margin that does not shrink as models improve and that \cref{eq:tau} estimates from
+pilot measurements.
 
 One feature is not explained by \cref{eq:main} alone. The theory makes the gap grow
 with accuracy for a fixed shape, while \cref{tab:byrho} is nearly flat above
@@ -846,8 +848,8 @@ distribution and the form of the reported score, not by the accuracy of the mode
 deep mutational scanning assays, persists across surrogate families, acquisition rules,
 and other domains, and is absent only for a surrogate whose output is already an
 average. A statistic of the measured fitness values forecasts it before any
-model is fit, and isotonic estimation of the conditional mean removes most of it
-without changing the selected batch.
+model is fit, and estimating the conditional mean removes most of it without changing
+the batch.
 
 \section*{Impact Statement}
 
@@ -1494,6 +1496,38 @@ positions held out   & $0.207$ & $0.181$ & $0.157$ & $0.132$ & $0.136$ \\
 amino acids held out & $0.164$ & $0.126$ & $0.121$ & $0.149$ & $0.214$ \\
 low fitness only     & $0.151$ & $0.157$ & $0.184$ & $0.212$ & $0.261$ \\
 singles to multiples & $1.285$ & $1.238$ & $1.190$ & $1.109$ & $1.032$ \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
+
+\Cref{tab:transfer} reports the harder test. The weight mapping is fitted on four
+split types and scored on the fifth, so the rule meets a regime it has never seen. It
+improves on always correcting where correcting hurts, with amino acids held out and on
+the low fitness split, and loses where correcting is right. Averaged over the five it
+is a wash, dragged down by the multiple substitution split, where full correction is
+clearly better. The figure quoted in \cref{sec:results-shift} is the
+leave-one-assay-out number, which supposes a team can calibrate on assays that already
+span the regimes it will meet; this one supposes it cannot.
+
+\begin{table}[ht]
+\caption{Median absolute gap when the shrinkage weight is fitted on four split types
+and tested on the fifth, against always correcting and never correcting.}
+\label{tab:transfer}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrr}
+\toprule
+held out & adaptive & isotonic & reported \\
+\midrule
+amino acids held out & $0.165$ & $0.212$ & $0.158$ \\
+low fitness only     & $0.185$ & $0.261$ & $0.159$ \\
+positions held out   & $0.143$ & $0.133$ & $0.209$ \\
+random               & $0.084$ & $0.055$ & $0.159$ \\
+singles to multiples & $1.269$ & $1.039$ & $1.314$ \\
 \bottomrule
 \end{tabular}
 \end{small}
