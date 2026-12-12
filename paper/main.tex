@@ -230,21 +230,22 @@ the rest of the analysis precise rather than as a new result.
 In genetics the effect is known as the winner's curse: effect sizes for variants
 selected by significance are inflated, and a literature of corrections has grown around
 it \citep{goring2001large, zollner2007overcoming, zhong2008bias, palmer2017statistical,
-forde2023review}. Related corrections appear in expression quantitative trait analysis
-\citep{huang2018bootstrapqtl} and in Mendelian randomization
-\citep{sadreev2021empirical}. Directed evolution has its own version, where variant
+forde2023review}. Directed evolution has its own version, where variant
 scores estimated from sequencing counts are biased upward for top ranked variants
 \citep{nemoto2023acides}. The empirical Bayes remedy is Tweedie's formula, which
 corrects a selected estimate by the local derivative of the log marginal density and
 which \citet{efron2011tweedie} develops precisely as a treatment for selection bias.
-Selective inference provides general machinery for
-conditioning on a selection event \citep{benjamini2005false, taylor2015statistical,
-tibshirani2016exact, fithian2014optimal}. These treatments share a Gaussian or
+These treatments share a Gaussian or
 exponential-family assumption on the quantity being selected. The contribution here is
 to show that in model-guided design the bias is controlled not by the noise level but by
 the shape of the fitness distribution, so that it survives even an arbitrarily accurate
 ranking, and to identify the distributional feature that governs its magnitude and its
-sign.
+sign. Closest is maximization bias in recommendation, where the bias on the selected set
+remains when every individual prediction is unbiased \citep{fan2023calibration}. It
+comes from maximizing over noisy estimates, the term Proposition~\ref{prop:finite}
+bounds, whereas the term of Theorem~\ref{thm:main} survives an exact score
+\mbox{(\cref{sec:discussion})}. \citet{wheelock2022forecasting} instead forecast the
+label distribution of a designed library.
 
 \paragraph{Calibration.}
 Post hoc calibration adjusts predicted values so that they match observed outcomes on
@@ -531,7 +532,10 @@ require at least $200$ usable variants, which leaves $205$ assays for the select
 experiments. Assays with more than $20{,}000$ variants are subsampled to $20{,}000$ at a
 fixed seed to bound computation. Every assay carries a coarse functional label in the
 benchmark metadata, one of activity, binding, expression, organismal fitness, or
-stability, which we use only for the breakdown in \cref{sec:results-tau}.
+stability, which we use only for the breakdown in \cref{sec:results-tau}. Analyses
+that need a calibration slice, a shifted split, or a fixed candidate pool run on the
+$191$ to $204$ assays large enough for them, and code with per-assay results is in the
+supplementary material.
 
 \paragraph{Surrogate.}
 The main surrogate is deliberately simple, because the claim concerns the form of the
@@ -672,9 +676,9 @@ statistic is genuinely available in advance.
 
 Proposition~\ref{prop:tower} says the gap would vanish if the reported value were the conditional
 mean, so the direct test is to estimate that conditional mean and see whether it does.
-We fit four estimators of $m(\yhat)$ on a held-out slice of the training data only: a
-linear regression of fitness on the score, isotonic regression, a binned conditional
-mean, and Efron's Tweedie correction \citep{efron2011tweedie}. The first three are
+We fit three estimators of $m(\yhat)$ on a held-out slice of the training data only: a
+linear regression of fitness on the score, isotonic regression, and a binned conditional
+mean. All three are
 monotone, so by Corollary~\ref{cor:monotone} they leave the batch and the realized gain exactly
 as they were and alter only the number attached to it.
 
@@ -686,11 +690,11 @@ simpler rule and it does help, reaching $0.199$, but isotonic beats it on $75\%$
 assays ($p = 10^{-16}$), because a straight line cannot follow a quantile transform
 that flattens in the tail. The binned estimator overshoots in the other direction,
 leaving a median gap of $-0.080$, because equal-count bins place too few points in the
-tail that selection draws from, and the Tweedie correction fails outright, since the
-empirical Bayes score is estimated from a marginal density that is poorly resolved in
-that tail. Cross-fitted and tail-weighted isotonic match plain isotonic, at $0.092$ and
-$0.086$. Split-conformal recentering does not help either, at $0.293$, and a $90\%$
-conformal lower bound overcorrects to $0.512$ (\cref{tab:sota}).
+tail that selection draws from. Efron's Tweedie correction
+\citep{efron2011tweedie} does not help with a fixed or a cross-validated bandwidth
+\mbox{(\cref{app:form})}. Cross-fitted and tail-weighted isotonic match plain isotonic, at $0.092$ and
+$0.086$. Split-conformal
+recentering does not help either (\cref{tab:sota}).
 
 \begin{table}[t]
 \caption{Conditional-mean estimators against the reported score, over $202$ assays.
@@ -708,7 +712,6 @@ rule & median & mean $|\cdot|$ & win & $p$ \\
 reported score & $\phantom{-}0.170$ & $0.238$ & n/a & n/a \\
 linear         & $\phantom{-}0.125$ & $0.199$ & $76\%$ & $10^{-14}$ \\
 binned         & $-0.080$ & $0.171$ & $57\%$ & $10^{-3}$ \\
-Tweedie        & $-0.997$ & $1.905$ & $\phantom{0}1\%$ & $10^{-34}$ \\
 isotonic       & $\phantom{-}0.054$ & $0.088$ & $80\%$ & $10^{-21}$ \\
 \bottomrule
 \end{tabular}
@@ -716,11 +719,6 @@ isotonic       & $\phantom{-}0.054$ & $0.088$ & $80\%$ & $10^{-21}$ \\
 \end{center}
 \vskip -0.1in
 \end{table}
-
-Tweedie need not be monotone, so it can also reorder candidates; used that way it
-moves realized gain by a median of $-0.637$ and wins in $0.5\%$ of cells, as
-Corollary~\ref{cor:monotone} leads one to expect of a rule that perturbs an ordering without
-adding information.
 
 \subsection{The correction under distribution shift}
 \label{sec:results-shift}
@@ -741,6 +739,7 @@ behave differently. With amino acids held out the reported score is already clos
 unbiased and recalibration overshoots, raising the median absolute gap to $0.214$. With
 training confined to the lower fitness range the rank accuracy of the surrogate
 collapses to $-0.034$, the forecast underpromises, and every correction makes it worse.
+A regressor on ESM-2 representations divides the same way \mbox{(\cref{tab:embshift})}.
 
 Proposition~\ref{prop:tower} explains the division: it is the conditional mean under the
 distribution the batch is drawn from that is unbiased, and a calibration slice
@@ -805,7 +804,9 @@ between $0.68$ and $0.69$ and raises the median gap to between $0.21$ and $0.25$
 regressing on ESM-2 residue representations at the mutated site raises $\rho$ to $0.67$
 and lowers it to $0.094$. That regressor is the closest of our models to a conditional
 mean given its features and also the one with the smallest gap, yet it still
-overpromises on $83\%$ of assays, and recalibration halves it again to $0.052$. Across
+overpromises on $83\%$ of assays, and recalibration halves it again to $0.052$.
+A kernel posterior mean on the same representations changes nothing: a median gap of
+$0.107$, $80\%$ of assays overpromising, and $0.053$ after recalibration. Across
 these models accuracy spans $0.26$ to $0.69$ and the median gap $-0.015$ to $0.455$, in
 no particular order.
 
@@ -828,16 +829,14 @@ separation exact, since a monotone rescaling moves the second without touching t
 first, and the experiments bear it out. Effort spent correcting the forecast is well
 spent; effort spent reordering the library on the same scores is not.
 
-A surrogate with held-out correlation near $0.85$ still delivers about three quarters
-of what it promises, so budgeting on predicted gain overstates progress per round by a
-margin that does not shrink as models improve and that \cref{eq:tau} estimates from
-pilot measurements.
-
-One feature is not explained by \cref{eq:main} alone. The theory makes the gap grow
-with accuracy for a fixed shape, while \cref{tab:byrho} is nearly flat above
-$\rho = 0.5$. Fitting the score on limited measurements is the natural candidate, since
-the mean absolute gap falls from $0.280$ to $0.214$ as the training fraction rises from
-$0.1$ to $0.6$ while the theoretical term is unchanged \mbox{(\cref{app:finite})}.
+The gap has two sources that can be measured apart: the term of
+Theorem~\ref{thm:main}, which does not depend on the amount of training data, and the
+estimation term of Proposition~\ref{prop:finite}, the maximization bias of
+\citet{fan2023calibration}, which vanishes as the fit improves. Holding the candidate
+pool fixed and varying the training size, we fit $s(n) = a + b/n$ per assay and batch
+size on $191$ assays. The median intercept is $0.163$ and the median estimation term
+$0.018$, or $11\%$ of the total, and the intercept follows the closed form at Spearman
+$0.535$ ($p = 10^{-39}$) \mbox{(\cref{app:finite})}.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -937,10 +936,13 @@ The bound is loose, since it supposes the batch is chosen by the noise alone, bu
 structure is informative: the term scales with $\sigma_n$ and vanishes as the fit
 becomes exact, so it shrinks with training data while the term in \cref{eq:main} does
 not. The mean absolute gap behaves that way, falling from $0.280$ at a training
-fraction of $0.1$ to $0.214$ at $0.6$. We do not attribute the residual quantitatively,
-because estimating $\sigma_n$ by splitting the training set in half is confounded by
-the ridge penalty, which shrinks both halves toward the same constant when data are
-scarce.
+fraction of $0.1$ to $0.214$ at $0.6$. To attribute the two terms we set aside $40\%$ of each
+assay as a fixed candidate pool, so that the selection fraction never changes, fit the
+surrogate on $8\%$ to $60\%$ of the remainder over $5$ seeds, and regress the gap on
+the reciprocal of the training size for every assay and batch size with at least $4$
+sizes. Over $513$ such fits on $191$ assays the median intercept is $0.163$, against a
+median closed-form gap of $0.129$ for the same cases, and the median estimation term at
+the median training size is $0.018$.
 
 \section{Additional Empirical Detail}
 \label{app:empirical}
@@ -1058,6 +1060,10 @@ rule & median $\Delta$ & wins & $p$ \\
 \label{app:strata}
 
 \Cref{tab:byrho} and \cref{tab:tau} give the groupings plotted in \cref{fig:main}.
+Because $\tau$ uses a $99$th percentile, we resample the variants of each assay $200$
+times: the median bootstrap standard deviation of $\tau$ is $0.044$ and the median
+width of the $90\%$ interval is $0.141$, or $17\%$ of the estimate, small against the
+range of $\tau$ across assays.
 
 \begin{table}[ht]
 \caption{Normalized shortfall $s$ and overlap between the selected batch and the true
@@ -1285,6 +1291,16 @@ $0.142$, and $0.137$ at $20\%$, $30\%$, and $45\%$ of the training data.
 stratum. The model reproduces the decline with $\tau$ and sits $0.07$ to $0.09$ below
 the observations for $\tau$ above $0.75$.
 
+The regressor on ESM-2 representations is fitted with a linear readout and with a
+Gaussian-kernel posterior mean through $512$ random Fourier features and a median
+heuristic bandwidth. Median gaps are $0.094$ and $0.107$, median absolute gaps $0.107$
+and $0.117$, and the two overpromise on $83\%$ and $80\%$ of assays. Isotonic
+recalibration lowers the median absolute gap to $0.063$ and $0.061$ and wins on $66\%$
+and $70\%$ of assays ($p = 10^{-11}$ and $10^{-12}$). The Tweedie correction with a
+bandwidth chosen by cross-validated likelihood raises the median absolute gap of the
+linear readout to $1.613$ and leaves that of the kernel readout at $0.117$; with a
+fixed bandwidth on the ridge surrogate it gives $1.905$ in mean absolute gap.
+
 \begin{table}[ht]
 \caption{The gap under four surrogates on identical splits. The random forest, whose
 prediction is an average of training responses, is the only one without a gap. These
@@ -1407,6 +1423,32 @@ every single substitution and selects among variants carrying two or more, with
 features summed over the constituent substitutions. Cross-fitted and tail-weighted
 isotonic behave like plain isotonic throughout, with median absolute gaps of $0.143$
 and $0.134$ for positions held out and $0.959$ and $0.951$ for multiple substitutions.
+\Cref{tab:embshift} repeats the shifted splits with the regressor on ESM-2
+representations.
+
+\begin{table}[ht]
+\caption{Shifted splits with a ridge on ESM-2 residue representations. Median absolute
+gap across assays for the reported score, the correction shrunk halfway, and isotonic
+recalibration.}
+\label{tab:embshift}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrr}
+\toprule
+split & reported & half & isotonic \\
+\midrule
+random                 & 0.113 & 0.092 & 0.062 \\
+positions held out     & 0.155 & 0.144 & 0.104 \\
+amino acids held out   & 0.074 & 0.096 & 0.129 \\
+low fitness training   & 0.162 & 0.175 & 0.249 \\
+multiple substitutions & 1.309 & 1.129 & 0.988 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
 
 \begin{table}[ht]
 \caption{Median gap and share of the achievable gain captured, by acquisition rule.

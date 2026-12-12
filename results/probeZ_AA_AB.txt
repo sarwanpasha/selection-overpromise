@@ -1,0 +1,33 @@
+Probe Z: ridge on ESM-2 residue representations under the five splits
+median |gap| across assays; columns are reported, correction shrunk halfway, isotonic
+rand   0.113 0.092 0.062
+pos    0.155 0.144 0.104
+aa     0.074 0.096 0.129
+low    0.162 0.175 0.249
+multi  1.309 1.129 0.988
+median signed gap, same columns
+rand   0.106 0.091 0.058
+pos    0.139 0.139 0.089
+aa     0.043 -0.004 -0.056
+low    -0.116 -0.172 -0.249
+multi  0.879 0.589 0.315
+
+Probe AA: gap decomposition, fixed 40% candidate pool, 191 assays, 2769 cells
+fits of gap(n) = a + b/n per assay and batch size: 513
+median intercept a                      0.163
+median b/n at the median training size  0.018
+median share of the estimation term     11%
+median closed-form gap                  0.129
+Spearman(intercept, closed form)        0.535, p ~ 1e-39
+intercept positive                      87%
+tau bootstrap (200 resamples): median SD 0.044, median 90% width 0.141, relative width 17%
+
+Probe AB: readouts on ESM-2 representations; columns are reported, isotonic, Tweedie (CV bandwidth)
+linear  median gap   0.094 0.052 -1.613
+linear  median |gap| 0.107 0.063 1.613
+linear  mean |gap|   0.163 0.073 3.142
+linear  overpromise 83%, isotonic wins 66% (p ~ 1e-11)
+rff     median gap   0.107 0.053 0.107
+rff     median |gap| 0.117 0.061 0.117
+rff     mean |gap|   0.172 0.080 0.172
+rff     overpromise 80%, isotonic wins 70% (p ~ 1e-12)
