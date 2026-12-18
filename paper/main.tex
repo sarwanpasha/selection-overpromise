@@ -944,6 +944,24 @@ sizes. Over $513$ such fits on $191$ assays the median intercept is $0.163$, aga
 median closed-form gap of $0.129$ for the same cases, and the median estimation term at
 the median training size is $0.018$.
 
+\subsection{Relation to existing selection corrections}
+\label{app:selective}
+
+Selective inference supplies general machinery for conditioning on a selection event
+\citep{benjamini2005false, taylor2015statistical, tibshirani2016exact,
+fithian2014optimal}, and the winner's curse corrections of expression quantitative
+trait analysis \citep{huang2018bootstrapqtl} and Mendelian randomization
+\citep{sadreev2021empirical} condition on the same kind of event in genetics. Both
+families target the estimation term. They model the selected quantity as a noisy
+observation of a fixed parameter, usually Gaussian or exponential family, and recover
+the parameter by conditioning on the event that made the observation extreme. The term
+of Theorem~\ref{thm:main} is not of that kind: it is present when the score is exact,
+so there is no noise to condition away, and it is set by the shape of the fitness
+distribution rather than by a noise level. This is why the remedy here is an estimate
+of the conditional mean rather than a conditional likelihood, and why
+Corollary~\ref{cor:monotone} applies: the correction changes the forecast and leaves
+the selected batch alone.
+
 \section{Additional Empirical Detail}
 \label{app:empirical}
 
@@ -1298,8 +1316,8 @@ and $0.117$, and the two overpromise on $83\%$ and $80\%$ of assays. Isotonic
 recalibration lowers the median absolute gap to $0.063$ and $0.061$ and wins on $66\%$
 and $70\%$ of assays ($p = 10^{-11}$ and $10^{-12}$). The Tweedie correction with a
 bandwidth chosen by cross-validated likelihood raises the median absolute gap of the
-linear readout to $1.613$ and leaves that of the kernel readout at $0.117$; with a
-fixed bandwidth on the ridge surrogate it gives $1.905$ in mean absolute gap.
+linear readout to $1.613$, and with a fixed bandwidth on the ridge surrogate it gives
+$1.905$ in mean absolute gap.
 
 \begin{table}[ht]
 \caption{The gap under four surrogates on identical splits. The random forest, whose
