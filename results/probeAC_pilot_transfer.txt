@@ -1,0 +1,30 @@
+Probe AC: pilot transfer recalibration, median |gap| across assays x1000
+columns: raw iso lin raw_off pil_lin pil_iso pool tr_off tr_aff oracle
+rand_0   n 198 : 163 60 127 163 na na 60 60 60 36
+rand_10  n 198 : 164 61 123 163 187 122 60 70 74 37
+rand_20  n 198 : 165 59 120 166 162 106 62 57 55 33
+rand_40  n 198 : 163 56 119 164 143 79 58 53 56 32
+rand_80  n 198 : 163 54 119 161 140 76 54 60 53 34
+pos_0    n 198 : 206 137 153 206 na na 137 137 137 68
+pos_10   n 198 : 206 129 155 223 184 167 131 139 130 64
+pos_20   n 198 : 207 145 154 200 135 203 148 145 127 60
+pos_40   n 198 : 201 120 156 211 127 159 138 117 115 63
+pos_80   n 198 : 209 144 168 215 113 154 122 127 97 66
+aa_0     n 198 : 164 214 185 164 na na 214 214 214 39
+aa_10    n 198 : 166 214 183 179 161 118 141 230 196 37
+aa_20    n 198 : 169 216 183 181 147 97 114 207 174 36
+aa_40    n 198 : 166 220 183 171 136 90 86 214 192 38
+aa_80    n 198 : 156 206 183 163 114 84 81 219 170 36
+low_0    n 198 : 148 261 157 148 na na 261 261 261 28
+low_10   n 198 : 152 260 158 267 38 55 190 164 42 27
+low_20   n 198 : 153 261 158 278 36 54 158 175 33 28
+low_40   n 198 : 150 261 160 295 28 53 118 176 27 27
+low_80   n 196 : 159 266 166 291 24 49 82 173 25 30
+multi_0  n 63  : 1285 1032 1122 1285 na na 1032 1032 1032 115
+multi_10 n 63  : 1282 1032 1135 847 369 318 948 752 524 123
+multi_20 n 63  : 1272 1033 1125 842 330 234 832 671 433 113
+multi_40 n 63  : 1243 1063 1158 868 376 218 778 618 407 100
+multi_80 n 61  : 1335 1114 1244 834 372 232 724 629 372 97
+Reading: no single use of the pilot wins on every split. tr_off/tr_aff do not fix
+the held-out amino acid split; pilot-only isotonic beats the reported score on all
+five splits but loses to calibration isotonic on random and held-out positions.
