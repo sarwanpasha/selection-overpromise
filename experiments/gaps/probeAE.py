@@ -67,17 +67,25 @@ def forecasts(iso_fit, pc, yc, sp, yp, se, ye, rng):
 def report(df):
     from scipy.stats import wilcoxon
     d = df[df.ceiling.abs() > 1e-9].copy()
-    g = lambda v: int(round(1000 * float(np.nanmedian(v))))
+    def g(v):
+        v = np.asarray(v, float); v = v[np.isfinite(v)]
+        return int(round(1000 * float(np.median(v)))) if len(v) else -1
+    def gm(v):
+        v = np.asarray(v, float); v = v[np.isfinite(v)]
+        return int(round(1000 * float(v.mean()))) if len(v) else -1
     print('ORDER ' + ' '.join(METHODS), flush=True)
     def wins(err, rule):
         parts = []
         for other in MEMBERS + ('selt',):
             x, y = err[rule], err[other]
             ok = x.notna() & y.notna()
+            if ok.sum() == 0:
+                parts.append('%s na' % other); continue
             win = int(round(100 * float((x[ok] < y[ok]).mean())))
             tie = int(round(100 * float((x[ok] == y[ok]).mean())))
-            try:    p = wilcoxon(x[ok], y[ok]).pvalue
+            try:    p = float(wilcoxon(x[ok], y[ok]).pvalue)
             except Exception: p = 1.0
+            if not np.isfinite(p): p = 1.0
             parts.append('%s %d/%d %d' % (other, win, tie, int(np.floor(np.log10(max(p, 1e-300))))))
         return ' | '.join(parts)
     for mode in MODES:
@@ -98,7 +106,7 @@ def report(df):
         a = cell.groupby(['assay', 'mode'], as_index=False).median(numeric_only=True)
         err = {k: ((a['fc_' + k] - a.realized) / a.ceiling).abs() for k in METHODS}
         print('AEpool_%d n %d : %s' % (m, len(a), ' '.join(str(g(err[k])) for k in METHODS)), flush=True)
-        print('AEpoolmean_%d : %s' % (m, ' '.join(str(int(round(1000 * float(err[k].mean())))) for k in METHODS)), flush=True)
+        print('AEpoolmean_%d : %s' % (m, ' '.join(str(gm(err[k])) for k in METHODS)), flush=True)
         print('AEpoolwin_%d : %s' % (m, wins(err, 'selt1')), flush=True)
 
 
