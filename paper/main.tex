@@ -750,15 +750,15 @@ assay standard deviations, is $0.02$ under random splits and $0.06$ with positio
 out against $-0.31$, $-0.69$ and $0.42$ in the other three, and its magnitude predicts
 how much recalibration helps, at Spearman $-0.593$.
 
-That condition can be measured without spending any budget. Shrinking the correction
-toward no correction in proportion to the Kolmogorov-Smirnov distance between the
-calibration and candidate score distributions, with the shrinkage weight fitted on
-other assays, gives a median absolute gap of $0.130$ pooled over all five splits,
-against $0.177$ for always correcting and $0.181$ for never correcting, and the weights
-it learns recover the pattern above without being told it. Fitting the weight on four
-split types and testing on the fifth separates the cases: it improves on always
-correcting exactly where correcting hurts, and costs a little where correcting is right
-\mbox{(\cref{app:forecast})}.
+A small pilot restores the condition. A random sample of $m$ candidates is
+exchangeable with the rest by construction but too small to fit the tail, so we let it
+arbitrate: six forecasts, among them the reported score, calibration isotonic, and
+isotonic fits that use the pilot, are cross-validated on the pilot, and calibration
+isotonic is kept unless another beats it by more than one standard error. With
+$m = 20$ the rule improves on the reported score in every split, with median absolute
+gaps of $0.060$, $0.136$, $0.153$, $0.034$, and $0.266$ in the order of
+\cref{tab:shift}, and pooled over the splits it beats each of the six in paired
+comparisons \mbox{(\cref{app:pilot})}.
 
 \begin{table}[t]
 \caption{Median absolute gap under shifted splits, normalized by the achievable gain,
@@ -848,7 +848,7 @@ deep mutational scanning assays, persists across surrogate families, acquisition
 and other domains, and is absent only for a surrogate whose output is already an
 average. A statistic of the measured fitness values forecasts it before any
 model is fit, and estimating the conditional mean removes most of it without changing
-the batch.
+the batch, under shift as well given a pilot of $20$ candidates.
 
 \section*{Impact Statement}
 
@@ -1606,6 +1606,79 @@ candidates rather than sampling noise, so resampling inside the slice cannot see
 Coverage also falls as the tail extends, from $66\%$ for $\tau$ below $0.8$ to $47\%$
 above $1.1$. A calibrated interval therefore needs a model of the drift itself, which
 the shrinkage rule supplies only in expectation.
+
+\subsection{Pilot-validated recalibration}
+\label{app:pilot}
+
+Under shift the calibration slice is no longer exchangeable with the candidates, and
+\cref{sec:results-shift} uses a pilot to restore the condition of
+Proposition~\ref{prop:tower}. The pilot is a uniform random sample of $m$ candidates,
+measured before the batch is chosen and removed from the pool; every method below is
+evaluated on the remaining candidates and is given the same pilot. Six forecasts are
+formed: the reported score; isotonic regression on the calibration slice; the same fit
+with a slope and offset estimated on the pilot, each shrunk toward no change by a
+positive-part rule in its own standard error; a linear fit on the pilot alone; an
+isotonic fit on the pilot alone; and isotonic regression on calibration slice and pilot
+pooled. Each is scored by held-out squared error on the pilot, leave-one-out up to
+$m = 20$ and five-fold beyond, with each pilot point weighted by the squared percentile
+of its score among the candidates, since the forecast concerns the top of the score
+range. The rule reports calibration isotonic unless the best alternative beats it by
+more than one standard error of the paired difference, and then reports that
+alternative refitted on the whole pilot. Nothing about the evaluated candidates enters
+the choice, and every member is a function of the score alone, so the batch is the one
+the reported score selects.
+
+\Cref{tab:pilot} gives the result. The guarded rule improves on the reported score in
+every split at every pilot size, matches calibration isotonic under random splits to
+within $0.01$, and turns the two splits where calibration isotonic is harmful into
+gains. No fixed member does this: the slope-and-offset fit fails with amino acids held
+out, where the shape of the conditional mean changes, and the pilot-only fits lose to
+calibration isotonic when there is no shift. Pooled over assays and splits, the guarded
+rule has the lowest median absolute gap for $m \ge 20$, tied with the slope-and-offset
+fit at $m = 20$: $0.080$, $0.070$, and $0.063$ at $m = 20$, $40$, and $80$, against $0.181$ for the reported score and $0.173$ for
+calibration isotonic at $m = 20$. In paired comparisons at $m = 20$ it is the better
+forecast against the reported score in $74\%$ of cases ($p = 10^{-58}$), against
+calibration isotonic in $58\%$ with $22\%$ ties ($10^{-46}$), against the
+slope-and-offset fit in $47\%$ with $13\%$ ties ($10^{-2}$), against the pilot linear
+fit in $58\%$ ($10^{-11}$), against the pilot isotonic fit in $58\%$ ($10^{-6}$), and
+against the pooled fit in $54\%$ ($10^{-13}$). At $m = 10$ the comparison with the
+slope-and-offset fit is not significant. Dropping the guard leaves the pooled error
+unchanged ($p = 0.1$) and costs $0.02$ under random splits.
+
+\begin{table}[ht]
+\caption{Median absolute gap with a pilot of $m$ candidates, over $198$ assays and $63$
+for multiple substitutions. Columns are the reported score, calibration isotonic, the
+slope-and-offset fit, the pilot linear and pilot isotonic fits, the pooled fit, the
+guarded rule, and the oracle fitted on the evaluated candidates.}
+\label{tab:pilot}
+\vskip 0.1in
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+split & $m$ & reported & isotonic & slope & pilot lin. & pilot iso. & pooled & guarded & oracle \\
+\midrule
+random                 & 20 & 0.165 & 0.059 & 0.055 & 0.162 & 0.106 & 0.062 & 0.060 & 0.033 \\
+                       & 80 & 0.163 & 0.054 & 0.053 & 0.140 & 0.076 & 0.054 & 0.064 & 0.034 \\
+positions held out     & 20 & 0.207 & 0.145 & 0.127 & 0.135 & 0.203 & 0.148 & 0.136 & 0.060 \\
+                       & 80 & 0.209 & 0.144 & 0.097 & 0.113 & 0.154 & 0.122 & 0.108 & 0.066 \\
+amino acids held out   & 20 & 0.169 & 0.216 & 0.174 & 0.147 & 0.097 & 0.114 & 0.153 & 0.036 \\
+                       & 80 & 0.156 & 0.206 & 0.170 & 0.114 & 0.084 & 0.081 & 0.089 & 0.036 \\
+low fitness training   & 20 & 0.153 & 0.261 & 0.033 & 0.036 & 0.054 & 0.158 & 0.034 & 0.028 \\
+                       & 80 & 0.159 & 0.266 & 0.025 & 0.024 & 0.049 & 0.082 & 0.023 & 0.030 \\
+multiple substitutions & 20 & 1.272 & 1.033 & 0.433 & 0.330 & 0.234 & 0.832 & 0.266 & 0.113 \\
+                       & 80 & 1.335 & 1.114 & 0.372 & 0.372 & 0.232 & 0.724 & 0.228 & 0.097 \\
+\midrule
+pooled                 & 10 & 0.182 & 0.171 & 0.099 & 0.134 & 0.107 & 0.141 & 0.093 & 0.039 \\
+                       & 20 & 0.181 & 0.173 & 0.080 & 0.119 & 0.098 & 0.125 & 0.080 & 0.038 \\
+                       & 40 & 0.180 & 0.174 & 0.080 & 0.101 & 0.087 & 0.104 & 0.070 & 0.038 \\
+                       & 80 & 0.178 & 0.171 & 0.071 & 0.093 & 0.081 & 0.090 & 0.063 & 0.038 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.1in
+\end{table}
 
 \subsection{Full theory and simulation comparison}
 \label{app:fulltheory}
