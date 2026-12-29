@@ -1,0 +1,23 @@
+Probe AM: datasets outside protein fitness, fixed 40% candidate pool, training on 10% to 100% of the rest, 10 seeds
+pairs are (smallest, full) training size; values x1000; AMfull: median and quartiles over seeds at full size
+AM materials-superconductor ridge n 20000 d 81 tau 682 | rho 829 838 | gap 55 70 | iso 135 100 | gsd 182 236 | csd 3396 | cap 725 | icpt 64 est 5 | slope 996 tailslope 1323
+AMfull materials-superconductor ridge raw 70 39 77 | iso 100 79 103 | isobetter 30
+AM materials-superconductor ens n 20000 d 81 tau 682 | rho 878 938 | gap 15 22 | iso 28 14 | gsd 52 75 | csd 3396 | cap 936 | icpt 34 est -13 | slope 1000 tailslope 923
+AMfull materials-superconductor ens raw 26 18 34 | iso 11 5 16 | isobetter 70
+AM molecules-solubility ridge n 1128 d 6 tau 893 | rho 823 824 | gap 123 130 | iso 87 82 | gsd 231 237 | csd 1712 | cap 675 | icpt 83 est 47 | slope 961 tailslope 265
+AMfull molecules-solubility ridge raw 130 104 200 | iso 72 -7 167 | isobetter 60
+AM molecules-solubility ens n 1128 d 6 tau 893 | rho 866 863 | gap -49 -91 | iso 31 37 | gsd -83 -137 | csd 1712 | cap 864 | icpt -67 est -24 | slope 993 tailslope 1097
+AMfull molecules-solubility ens raw -94 -114 -17 | iso 35 -28 79 | isobetter 70
+AM peptides-amp-ecoli ridge n 4938 d 400 tau 966 | rho 237 494 | gap 1259 720 | iso 23 121 | gsd 3493 1938 | csd 2754 | cap 247 | icpt 1181 est -462 | slope 605 tailslope 4
+AMfull peptides-amp-ecoli ridge raw 720 612 774 | iso 116 37 213 | isobetter 100
+AM peptides-amp-ecoli ens n 4938 d 400 tau 966 | rho 295 567 | gap 317 235 | iso 230 85 | gsd 917 637 | csd 2754 | cap 439 | icpt 237 est -3 | slope 900 tailslope 390
+AMfull peptides-amp-ecoli ens raw 243 197 275 | iso 97 73 132 | isobetter 100
+AM molecules-aquatox ridge n 546 d 8 tau 1222 | rho 664 667 | gap 11 2 | iso 112 119 | gsd 29 3 | csd 1877 | cap 661 | icpt -9999 est -9999 | slope 929 tailslope -112
+AMfull molecules-aquatox ridge raw -7 -36 71 | iso 121 40 184 | isobetter 30
+AM molecules-aquatox ens n 546 d 8 tau 1222 | rho 674 691 | gap -35 -25 | iso 30 74 | gsd -46 -32 | csd 1877 | cap 721 | icpt -9999 est -9999 | slope 1011 tailslope 1826
+AMfull molecules-aquatox ens raw -15 -131 57 | iso 63 27 212 | isobetter 40
+AM molecules-fishtox ridge n 908 d 6 tau 1317 | rho 765 774 | gap 87 31 | iso -110 48 | gsd 193 67 | csd 2327 | cap 684 | icpt 12 est 18 | slope 979 tailslope 358
+AMfull molecules-fishtox ridge raw 26 5 106 | iso 50 -32 189 | isobetter 30
+AM molecules-fishtox ens n 908 d 6 tau 1317 | rho 776 794 | gap 38 18 | iso -86 32 | gsd 86 34 | csd 2327 | cap 678 | icpt -10 est 28 | slope 986 tailslope 297
+AMfull molecules-fishtox ens raw 18 -36 66 | iso 36 -6 103 | isobetter 60
+AMMD5 fe6307d4 (transcription verified)

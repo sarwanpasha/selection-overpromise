@@ -1,0 +1,17 @@
+Figure 1 strata from the first experiment (607 cells, 204 assays): median and quartiles of the normalized shortfall, x1000
+F1 cells 607 assays 204 tau_missing 0 s_med 219 colmatch 0
+F1_rho 0 300 n 20 med 53 q25 22 q75 125 rho 209 under 5
+F1_rho 300 500 n 93 med 167 q25 53 q75 324 rho 421 under 16
+F1_rho 500 600 n 81 med 260 q25 111 q75 437 rho 566 under 11
+F1_rho 600 700 n 124 med 241 q25 104 q75 496 rho 655 under 6
+F1_rho 700 800 n 169 med 215 q25 133 q75 357 rho 753 under 5
+F1_rho 800 900 n 110 med 243 q25 174 q75 360 rho 842 under 1
+F1_rho 900 1000 n 10 med 149 q25 108 q75 275 rho 908 under 20
+F1_tau 0 600 n 83 med 297 q25 197 q75 519 rho 794 under 4
+F1_tau 600 750 n 122 med 297 q25 202 q75 440 rho 747 under 2
+F1_tau 750 900 n 139 med 246 q25 139 q75 432 rho 715 under 0
+F1_tau 900 1050 n 78 med 244 q25 153 q75 342 rho 639 under 4
+F1_tau 1050 1400 n 111 med 164 q25 91 q75 276 rho 602 under 4
+F1_tau 1400 99000 n 71 med 20 q25 -38 q75 88 rho 563 under 39
+F1_corr -470 log10p -35
+F1MD5 c8f58c26 (transcription verified)
