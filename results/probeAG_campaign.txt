@@ -1,0 +1,35 @@
+Probe AG: sequential campaign, 189 assays, 4 rounds, batch 20, pilot 20, 5 seeds
+abs = median |gap| x1000, sgn = median signed gap x1000, over = % of assays overpromising,
+rho = median held-out Spearman x1000, win = guard against each alternative (win%/loss%, log10 p)
+ORDER raw iso tr_aff pil_iso pool guard oracle
+AGabs_1 n 189 : 207 100 110 108 104 104 37
+AGsgn_1 : 199 83 48 41 89 96 37
+AGover_1 : 90 79 60 57 81 78 99
+AGrho_1 547
+AGwin_1 : raw 72/26 -13 | iso 20/31 -2 | tr_aff 40/48 -1 | pil_iso 49/49 -1 | pool 31/46 -3
+AGisowin_1 : iso_vs_raw 75 -14
+AGabs_2 n 189 : 184 103 88 109 103 103 45
+AGsgn_2 : 184 92 51 34 91 91 45
+AGover_2 : 90 88 70 60 86 86 98
+AGrho_2 562
+AGwin_2 : raw 76/21 -16 | iso 24/28 -1 | tr_aff 32/54 -3 | pil_iso 52/46 -1 | pool 35/43 -2
+AGisowin_2 : iso_vs_raw 78 -15
+AGabs_3 n 189 : 159 82 75 113 80 82 41
+AGsgn_3 : 159 74 37 26 76 76 41
+AGover_3 : 88 81 64 58 84 77 97
+AGrho_3 564
+AGwin_3 : raw 70/27 -14 | iso 23/35 -3 | tr_aff 36/53 -2 | pil_iso 57/42 -4 | pool 33/48 -3
+AGisowin_3 : iso_vs_raw 77 -16
+AGabs_4 n 189 : 140 92 88 93 90 88 44
+AGsgn_4 : 140 92 70 32 90 88 44
+AGover_4 : 93 88 72 58 86 89 97
+AGrho_4 577
+AGwin_4 : raw 70/27 -12 | iso 24/30 -1 | tr_aff 38/47 -1 | pil_iso 52/47 -1 | pool 33/39 -1
+AGisowin_4 : iso_vs_raw 72 -13
+AGabs_all n 756 : 171 94 90 107 95 98 42
+AGsgn_all : 170 87 54 34 89 88 42
+AGover_all : 90 84 67 58 84 83 98
+AGrho_all 561
+AGwin_all : raw 72/25 -50 | iso 23/31 -3 | tr_aff 37/51 -4 | pil_iso 53/46 -4 | pool 33/44 -5
+AGisowin_all : iso_vs_raw 75 -54
+AGMD5 002b32dd (transcription verified: True)
