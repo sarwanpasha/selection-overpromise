@@ -1,0 +1,20 @@
+Probe AH: bootstrap intervals over assays (value, 2.5%, 97.5%; x1000 unless a percentage) and decision analysis
+AHn_static 198 rows 2970
+AHci_static_raw absmed 164 138 188 | absmean 229 198 265 | sgnmed 164 134 190 | over 924 884 960
+AHci_static_iso absmed 61 53 72 | absmean 86 73 101 | sgnmed 60 48 70 | over 848 798 899
+AHci_static_win 758 697 813 | reduction 104 74 127
+AHgo_static_25 success 85 : raw go 96 falsego 10 7 13 miss 0 0 0 right 90 86 92 | iso go 92 falsego 7 5 10 miss 1 1 2 right 92 89 94
+AHgo_static_50 success 61 : raw go 83 falsego 22 18 26 miss 1 0 1 right 77 72 81 | iso go 70 falsego 12 10 14 miss 4 3 5 right 84 82 86
+AHgo_static_75 success 14 : raw go 49 falsego 38 32 43 miss 2 1 3 right 61 55 66 | iso go 24 falsego 15 12 17 miss 4 3 6 right 81 78 84
+AHalloc_static n 198 k 50 : raw captured 991 974 998 rho 955 | iso captured 992 973 998 rho 971 | diff 1 -19 10
+AHallocerr_static : raw 247 | iso 79
+AHn_campaign 189 rows 3780
+AHci_campaign_raw absmed 169 141 194 | absmean 223 192 254 | sgnmed 169 140 194 | over 937 899 968
+AHci_campaign_iso absmed 84 73 94 | absmean 96 84 111 | sgnmed 84 72 93 | over 921 884 958
+AHci_campaign_win 794 735 847 | reduction 85 56 110
+AHgo_campaign_25 success 69 : raw go 89 falsego 20 17 24 miss 1 0 2 right 79 75 82 | iso go 81 falsego 15 13 17 miss 3 2 4 right 82 80 84
+AHgo_campaign_50 success 29 : raw go 63 falsego 36 32 40 miss 2 2 3 right 61 58 65 | iso go 45 falsego 22 20 24 miss 6 5 7 right 72 70 75
+AHgo_campaign_75 success 3 : raw go 25 falsego 22 19 27 miss 1 0 1 right 77 73 80 | iso go 10 falsego 8 7 10 miss 1 1 1 right 91 89 92
+AHalloc_campaign n 189 k 47 : raw captured 982 960 995 rho 951 | iso captured 993 979 999 rho 967 | diff 11 -10 34
+AHallocerr_campaign : raw 254 | iso 120
+AHMD5 fccd3c38 (transcription verified: True)
