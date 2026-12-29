@@ -1,0 +1,27 @@
+Probe AJ: surrogate families with tail diagnostics, conformal recentering, multi-substitution assays
+values x1000 with 95% bootstrap intervals over assays (value, low, high); over and win in %; last number log10 p
+AJn_single 201
+AJsurr_single_ridge rho 678 645 696 | sgn 152 129 186 | abs 154 129 186 | over 91 | isoabs 70 56 80 | isosgn 61 | win 73 -15
+AJdiag_single_ridge slope 965 955 973 | tailslope 607 506 690 | spread 1245 1194 1290 | sdratio 719 692 741
+AJsurr_single_ens rho 700 673 726 | sgn 111 91 134 | abs 126 103 147 | over 81 | isoabs 69 57 81 | isosgn 57 | win 66 -11
+AJdiag_single_ens slope 971 962 988 | tailslope 650 532 728 | spread 1155 1119 1180 | sdratio 751 731 776
+AJsurr_single_hgb rho 652 617 684 | sgn 150 132 167 | abs 150 132 167 | over 91 | isoabs 75 62 95 | isosgn 62 | win 71 -12
+AJdiag_single_hgb slope 960 946 971 | tailslope 564 515 667 | spread 1186 1158 1233 | sdratio 706 680 728
+AJsurr_single_rf rho 590 563 621 | sgn 13 -1 36 | abs 97 84 111 | over 56 | isoabs 86 77 104 | isosgn 78 | win 54 -1
+AJdiag_single_rf slope 1040 1003 1064 | tailslope 877 800 962 | spread 989 953 1025 | sdratio 593 575 605
+AJsurr_single_knn rho 393 366 419 | sgn 100 84 122 | abs 104 90 129 | over 86 | isoabs 92 79 107 | isosgn 88 | win 51 -1
+AJdiag_single_knn slope 897 876 913 | tailslope 721 589 885 | spread 1168 1114 1210 | sdratio 462 441 493
+AJrecal_single_ccenter sgn 175 145 215 | abs 176 148 218 | over 87 | iso_wins 74 -16
+AJrecal_single_ctail sgn 119 99 140 | abs 126 108 150 | over 85 | iso_wins 71 -11
+AJrecal_single_cbin sgn 85 61 105 | abs 90 72 107 | over 80 | iso_wins 61 -4
+AJrecal_single_iso sgn 61 48 74 | abs 70 56 80 | over 80 | iso_wins 0 0
+AJrecal_single_taillin sgn 6 -3 19 | abs 50 41 65 | over 54 | iso_wins 34 -6
+AJn_multi 64
+AJsurr_multi_ridge rho 728 703 761 | sgn -15 -56 62 | abs 102 86 136 | over 44 | isoabs 59 46 75 | isosgn 43 | win 64 -3
+AJdiag_multi_ridge slope 994 975 1002 | tailslope 844 733 1003 | spread 980 934 1070 | sdratio 745 706 782
+AJrecal_multi_ccenter sgn -19 -50 24 | abs 108 68 125 | over 41 | iso_wins 62 -3
+AJrecal_multi_ctail sgn 28 -18 54 | abs 76 50 105 | over 58 | iso_wins 58 -2
+AJrecal_multi_cbin sgn 22 -11 47 | abs 61 47 92 | over 61 | iso_wins 52 -1
+AJrecal_multi_iso sgn 43 30 66 | abs 59 45 75 | over 73 | iso_wins 0 0
+AJrecal_multi_taillin sgn 16 -25 31 | abs 40 32 65 | over 55 | iso_wins 38 -2
+AJMD5 0dca4aa3 (transcription verified)
