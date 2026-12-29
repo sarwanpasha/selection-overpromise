@@ -1,0 +1,16 @@
+Probe AI: stronger surrogates and tail-aware recalibrators, 201 assays, random splits, 3 seeds
+surr: rho, captured share of ceiling, signed/abs median gap, % overpromising, then the same after isotonic and isotonic's win% and log10 p
+recal (on the ridge score): signed/abs median gap, mean abs gap, % overpromising, then % of assays where isotonic beats it and log10 p
+AIn 201
+AIsurr_ridge rho 678 captured 569 sgn 152 abs 154 over 91 | iso sgn 61 abs 70 over 80 win 73 -15
+AIsurr_rff rho 609 captured 498 sgn 222 abs 222 over 88 | iso sgn 77 abs 79 over 83 win 73 -18
+AIsurr_hgb rho 652 captured 547 sgn 150 abs 150 over 91 | iso sgn 62 abs 75 over 77 win 71 -12
+AIsurr_ens rho 700 captured 583 sgn 110 abs 123 over 81 | iso sgn 58 abs 69 over 81 win 66 -10
+AIsurr_stack rho 697 captured 590 sgn 139 abs 139 over 85 | iso sgn 56 abs 62 over 80 win 75 -16
+AIrecal_lin sgn 133 abs 136 mean 216 over 84 | iso_wins 67 -11
+AIrecal_poly3 sgn -22 abs 63 mean 90 over 36 | iso_wins 44 -2
+AIrecal_qmap sgn 423 abs 423 mean 480 over 100 | iso_wins 99 -34
+AIrecal_loclin sgn 36 abs 62 mean 96 over 69 | iso_wins 43 -2
+AIrecal_taillin sgn 6 abs 50 mean 77 over 54 | iso_wins 34 -6
+AIrecal_iso sgn 61 abs 70 mean 101 over 80 | iso_wins 0 0
+AIMD5 8630ee0f (transcription verified: True)
