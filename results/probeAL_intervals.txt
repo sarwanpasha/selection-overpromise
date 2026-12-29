@@ -1,0 +1,26 @@
+Probe AL: 95% bootstrap intervals over assays for Table 1 and Table 2, and quartiles for Figure 1
+values x1000 as value, low, high; Figure 1 strata are cells (assay x training fraction, K = 20) from Probe Q
+ALt1_n 202
+ALt1_raw med 170 144 201 | meanabs 238 207 272 | medabs 170 145 201
+ALt1_lin med 125 108 147 | meanabs 199 171 232 | medabs 126 112 150 | win 757 698 817
+ALt1_iso med 54 48 62 | meanabs 88 75 104 | medabs 62 55 71 | win 797 743 851
+ALf1_cells 503
+ALf1_rho 0 300 n 53 med 95 q25 29 q75 269 under 13
+ALf1_rho 300 500 n 106 med 172 q25 86 q75 308 under 11
+ALf1_rho 500 600 n 83 med 164 q25 30 q75 300 under 18
+ALf1_rho 600 700 n 107 med 153 q25 49 q75 321 under 15
+ALf1_rho 700 800 n 127 med 195 q25 97 q75 330 under 5
+ALf1_rho 800 900 n 23 med 118 q25 93 q75 224 under 4
+ALf1_rho 900 1000 n 4 med 37 q25 1 q75 81 under 25
+ALf1_tau 0 600 n 68 med 206 q25 118 q75 379 under 1
+ALf1_tau 600 750 n 119 med 233 q25 118 q75 369 under 3
+ALf1_tau 750 900 n 95 med 237 q25 143 q75 317 under 7
+ALf1_tau 900 1050 n 78 med 162 q25 62 q75 246 under 9
+ALf1_tau 1050 1400 n 88 med 85 q25 11 q75 171 under 22
+ALf1_tau 1400 99000 n 55 med 15 q25 -33 q75 89 under 36
+ALt2_rand n 198 | raw 163 141 193 | lin 127 108 159 | iso 60 49 73 | oracle 36 31 40 | pilot 60 50 73
+ALt2_pos n 198 | raw 207 180 247 | lin 161 126 183 | iso 136 110 158 | oracle 63 54 76 | pilot 129 102 159
+ALt2_aa n 198 | raw 164 131 192 | lin 185 150 229 | iso 214 192 245 | oracle 38 33 42 | pilot 153 127 167
+ALt2_low n 198 | raw 151 132 172 | lin 157 138 176 | iso 261 237 271 | oracle 28 25 32 | pilot 34 28 38
+ALt2_multi n 56 | raw 1135 975 1994 | lin 1119 869 1902 | iso 947 557 1560 | oracle 103 65 182 | pilot 266 203 345
+ALMD5 7cb4c3c6 (transcription verified)
