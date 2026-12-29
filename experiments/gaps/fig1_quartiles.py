@@ -28,11 +28,17 @@ emit('F1 cells %d assays %d tau_missing %d s_med %d colmatch %d' % (
 
 def strata(col, edges, tag):
     for lo, hi in zip(edges[:-1], edges[1:]):
-        v = c.s[(c[col] >= lo) & (c[col] < hi)].dropna().values
+        sl = c[(c[col] >= lo) & (c[col] < hi)]
+        v = sl.s.dropna().values
         if len(v) < 3:
             emit('F1_%s %d %d n %d' % (tag, g(lo), g(hi), len(v))); continue
-        emit('F1_%s %d %d n %d med %d q25 %d q75 %d' % (
-            tag, g(lo), g(hi), len(v), g(np.median(v)), g(np.percentile(v, 25)), g(np.percentile(v, 75))))
+        emit('F1_%s %d %d n %d med %d q25 %d q75 %d rho %d under %d' % (
+            tag, g(lo), g(hi), len(v), g(np.median(v)), g(np.percentile(v, 25)), g(np.percentile(v, 75)),
+            g(sl.spearman.median()), round(100 * float((v < 0).mean()))))
 strata('spearman', [0.0, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0001], 'rho')
 strata('tau', [0.0, 0.60, 0.75, 0.90, 1.05, 1.40, 99.0], 'tau')
+ok = c.tau.notna() & c.s.notna()
+from scipy.stats import spearmanr
+r = spearmanr(c.tau[ok], c.s[ok])
+emit('F1_corr %d log10p %d' % (g(r.statistic), int(np.floor(np.log10(max(r.pvalue, 1e-300))))))
 emit('F1MD5 ' + hashlib.md5('\n'.join(L).encode()).hexdigest()[:8])
