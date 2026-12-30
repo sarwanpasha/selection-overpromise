@@ -1,0 +1,27 @@
+Probe AN: reward model = frozen SmolLM2-135M embeddings + trained head; HelpSteer and HelpSteer2, 6000 responses each, prompts split, 10 seeds
+values x1000 as median, 25%, 75% over seeds; topk: best K of all candidates; bestn: best response per prompt
+AN helpsteer helpfulness ridge topk n 3003 tau -1 rho 235 captured 453 | raw 14 -49 216 | iso 118 -5 203 | tail -25 -118 82 | over 50
+AN helpsteer helpfulness ridge bestn n 2946 tau -1 rho 235 captured 352 | raw -246 -285 -225 | iso -232 -292 -152 | tail -245 -303 -177 | over 0
+AN helpsteer helpfulness ens topk n 3003 tau -1 rho 216 captured 389 | raw 583 475 648 | iso 72 -22 81 | tail -61 -113 -7 | over 100
+AN helpsteer helpfulness ens bestn n 2946 tau -1 rho 216 captured 330 | raw -129 -163 -100 | iso -205 -238 -163 | tail -225 -267 -176 | over 0
+AN helpsteer correctness ridge topk n 3003 tau 290 rho 227 captured 347 | raw 100 65 168 | iso 243 58 318 | tail 56 21 193 | over 100
+AN helpsteer correctness ridge bestn n 2946 tau 290 rho 227 captured 314 | raw -208 -228 -168 | iso -152 -219 -110 | tail -170 -245 -129 | over 0
+AN helpsteer correctness ens topk n 3003 tau 290 rho 209 captured 327 | raw 635 542 686 | iso 163 125 371 | tail 159 -73 210 | over 100
+AN helpsteer correctness ens bestn n 2946 tau 290 rho 209 captured 274 | raw -88 -156 -22 | iso -131 -187 -61 | tail -159 -203 -90 | over 10
+AN helpsteer coherence ridge topk n 3003 tau 290 rho 118 captured 317 | raw 166 106 323 | iso 289 183 445 | tail 124 -85 213 | over 90
+AN helpsteer coherence ridge bestn n 2946 tau 290 rho 118 captured 271 | raw -175 -195 -166 | iso -137 -188 -52 | tail -162 -217 -91 | over 0
+AN helpsteer coherence ens topk n 3003 tau 290 rho 119 captured 288 | raw 838 636 935 | iso 204 69 431 | tail 61 -14 189 | over 100
+AN helpsteer coherence ens bestn n 2946 tau 290 rho 119 captured 221 | raw -21 -96 -10 | iso -91 -119 -22 | tail -101 -135 -51 | over 20
+AN helpsteer2 helpfulness ridge topk n 3000 tau 290 rho 204 captured 465 | raw 297 60 479 | iso 161 45 276 | tail 4 -46 114 | over 90
+AN helpsteer2 helpfulness ridge bestn n 3000 tau 290 rho 204 captured 92 | raw 2 -19 22 | iso 3 -28 79 | tail -9 -47 57 | over 60
+AN helpsteer2 helpfulness ens topk n 3000 tau 290 rho 185 captured 437 | raw 528 437 629 | iso 191 115 301 | tail 113 -27 229 | over 100
+AN helpsteer2 helpfulness ens bestn n 3000 tau 290 rho 185 captured 79 | raw 93 62 107 | iso 80 -17 98 | tail 61 -49 76 | over 100
+AN helpsteer2 correctness ridge topk n 3000 tau 290 rho 214 captured 494 | raw 490 152 572 | iso 241 163 285 | tail 73 -42 245 | over 100
+AN helpsteer2 correctness ridge bestn n 3000 tau 290 rho 214 captured 106 | raw -17 -25 -8 | iso -11 -52 47 | tail -17 -63 38 | over 20
+AN helpsteer2 correctness ens topk n 3000 tau 290 rho 193 captured 462 | raw 546 508 600 | iso 273 119 448 | tail 132 11 250 | over 100
+AN helpsteer2 correctness ens bestn n 3000 tau 290 rho 193 captured 96 | raw 38 31 66 | iso 23 -14 108 | tail 3 -31 92 | over 80
+AN helpsteer2 coherence ridge topk n 3000 tau -1 rho 88 captured 236 | raw 386 181 447 | iso 343 122 561 | tail 76 -148 239 | over 90
+AN helpsteer2 coherence ridge bestn n 3000 tau -1 rho 88 captured 27 | raw 36 -2 93 | iso 56 -14 95 | tail 38 -30 79 | over 70
+AN helpsteer2 coherence ens topk n 3000 tau -1 rho 76 captured 350 | raw 956 858 1155 | iso 363 282 582 | tail 85 -123 247 | over 100
+AN helpsteer2 coherence ens bestn n 3000 tau -1 rho 76 captured 43 | raw 81 59 150 | iso 54 -31 109 | tail 10 -65 78 | over 100
+ANMD5 e2e79c2d (transcription verified)
