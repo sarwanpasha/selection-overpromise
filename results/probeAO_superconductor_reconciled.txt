@@ -1,0 +1,12 @@
+Probe AO: both superconductor representations through one pipeline (random half, standardized, CV ridge / deep ensemble, 10 seeds)
+uci81: 81 engineered descriptors; db86: 86 element counts (Design-Bench); db86log: log(1+count); values x1000, median and quartiles over seeds
+AOdata uci81 n 20000 d 81 ymean 34394 ysd 34215 ymax 185000
+AOdata db86 n 20000 d 86 ymean 34394 ysd 34215 ymax 185000
+AOdata db86log n 20000 d 86 ymean 34394 ysd 34215 ymax 185000
+AO uci81 ridge rho 840 cap 766 | raw 37 11 51 | iso 80 54 100 | tail 100 77 119 | tslope 1348 zmax 2466
+AO uci81 ens rho 934 cap 931 | raw 35 21 47 | iso 7 -2 9 | tail -5 -17 23 | tslope 943 zmax 3144
+AO db86 ridge rho 787 cap 384 | raw 1028 873 1139 | iso 226 189 300 | tail 179 150 204 | tslope -48 zmax 12351
+AO db86 ens rho 911 cap 901 | raw 60 40 71 | iso 12 2 52 | tail 17 6 41 | tslope 933 zmax 4101
+AO db86log ridge rho 833 cap 519 | raw 469 429 528 | iso 244 160 312 | tail 332 274 398 | tslope 591 zmax 3725
+AO db86log ens rho 924 cap 932 | raw 28 14 31 | iso 7 -3 19 | tail -3 -6 9 | tslope 989 zmax 2975
+AOMD5 905d17df (transcription verified)

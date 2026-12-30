@@ -35,7 +35,7 @@ DATA    = os.environ.get('PROBEAK_DATA', 'designbench')
 OUT     = os.environ.get('PROBEAK_OUT', 'probeAK.csv')
 WORKERS = int(os.environ.get('PROBEAK_WORKERS', '8'))
 NCAP, SEEDS, KS, CALIB, PILOT = 20000, 10, (10, 20, 50, 128), 0.30, 20
-SURR = ('ridge', 'gpw', 'ens', 'coms')
+SURR = tuple(os.environ.get('PROBEAK_SURR', 'ridge,gpw,ens,coms,roma').split(','))
 
 
 def download():
@@ -177,6 +177,48 @@ def coms_fit(Xf, yf, seed, alpha=0.5, steps=10, eta=0.05, epochs=30):
     return pred
 
 
+def roma_fit(Xf, yf, seed, eps=0.1, alpha=1.0, epochs=30, adapt_steps=5, prox=10.0):
+    """Reimplementation of the two stages of RoMA (Yu et al., 2021).  Stage 1 trains the
+    network with a local smoothness penalty: the squared change of the output under the
+    worst input perturbation of norm eps, found by one normalized gradient step.  Stage 2
+    adapts the weights at the queried designs: a few steps that reduce the same
+    smoothness penalty at the best-scoring queried designs while a proximity term keeps
+    the predictions on training data at their pretrained values."""
+    import torch, copy
+    torch.set_num_threads(1); torch.manual_seed(seed)
+    mu, sd = float(yf.mean()), float(yf.std() + 1e-12)
+    X = torch.tensor(Xf, dtype=torch.float32); Y = torch.tensor((yf - mu) / sd, dtype=torch.float32)
+    net = torch.nn.Sequential(torch.nn.Linear(X.shape[1], 256), torch.nn.ReLU(),
+                              torch.nn.Linear(256, 256), torch.nn.ReLU(), torch.nn.Linear(256, 1))
+    def smooth(model, xb):
+        xa = xb.clone().detach().requires_grad_(True)
+        g, = torch.autograd.grad(model(xa).sum(), xa)
+        delta = eps * g / (g.norm(dim=1, keepdim=True) + 1e-8)
+        return ((model(xb + delta.detach()) - model(xb)) ** 2).mean()
+    opt = torch.optim.Adam(net.parameters(), lr=1e-3); n = len(Y)
+    for ep in range(epochs):
+        perm = torch.randperm(n)
+        for i in range(0, n, 128):
+            idx = perm[i:i + 128]; xb, yb = X[idx], Y[idx]
+            loss = ((net(xb).squeeze(-1) - yb) ** 2).mean() + alpha * smooth(net, xb)
+            opt.zero_grad(); loss.backward(); opt.step()
+    ref = X[torch.randperm(n)[:512]]
+    with torch.no_grad():
+        ref_out = net(ref).detach()
+    def pred(Z):
+        Zt = torch.tensor(np.asarray(Z), dtype=torch.float32)
+        m = copy.deepcopy(net)
+        with torch.no_grad():
+            top = torch.argsort(-m(Zt).squeeze(-1))[:256]
+        o2 = torch.optim.Adam(m.parameters(), lr=1e-4)
+        for _ in range(adapt_steps):
+            loss = smooth(m, Zt[top]) + prox * ((m(ref) - ref_out) ** 2).mean()
+            o2.zero_grad(); loss.backward(); o2.step()
+        with torch.no_grad():
+            return mu + sd * m(Zt).squeeze(-1).numpy()
+    return pred
+
+
 def taillin(x, y):
     g = iso_fit(x, y); thr = np.quantile(x, 0.8); m = x >= thr
     if m.sum() < 8 or np.ptp(x[m]) < 1e-12:
@@ -197,7 +239,7 @@ def run_job(job):
 
 def _run_job(task, split, seed):
     from scipy.stats import spearmanr
-    import probeAE
+    import probeAQ
     X, y = load(task)
     n = len(y)
     rng = np.random.RandomState(1000 * seed + 11)
@@ -219,7 +261,8 @@ def _run_job(task, split, seed):
     for k in SURR:
         try:
             fn = {'ridge': lambda: ridge_fit(Xf, yf), 'gpw': lambda: gpw_fit(Xf, yf, np.random.RandomState(seed)),
-                  'ens': lambda: ens_fit(Xf, yf, seed), 'coms': lambda: coms_fit(Xf, yf, seed)}[k]()
+                  'ens': lambda: ens_fit(Xf, yf, seed), 'coms': lambda: coms_fit(Xf, yf, seed),
+                  'roma': lambda: roma_fit(Xf, yf, seed)}[k]()
             pc = np.asarray(fn(Xc), float); pt = np.asarray(fn(Xt), float)
             if not (np.isfinite(pc).all() and np.isfinite(pt).all()):
                 raise ValueError('nonfinite')
@@ -232,9 +275,9 @@ def _run_job(task, split, seed):
         perm = np.random.RandomState(7919 * seed + 3).permutation(len(yt))
         pil, ev = perm[:PILOT], perm[PILOT:]
         try:
-            fc, _, _ = probeAE.forecasts(iso_fit, pc, yc, pt[pil], yt[pil], pt[ev], yt[ev],
-                                         np.random.RandomState(31 * seed))
-            guard = fc['selt1']
+            fc = probeAQ.forecasts2(iso_fit, pc, yc, pt[pil], yt[pil], pt[ev], yt[ev],
+                                    np.random.RandomState(31 * seed))
+            guard = fc
         except Exception as e:
             guard = None
         for K in KS:
@@ -251,7 +294,9 @@ def _run_job(task, split, seed):
                 pe, ye = pt[ev], yt[ev]; t2 = np.argsort(-pe)[:K]
                 c2 = float(np.sort(ye)[-K:].mean() - base)
                 row.update(p_ceiling=c2, p_realized=float(ye[t2].mean() - base),
-                           p_raw=float(pe[t2].mean() - base), p_guard=float(guard[t2].mean() - base))
+                           p_raw=float(pe[t2].mean() - base), p_giso=float(guard['giso'][t2].mean() - base),
+                           p_gtl=float(guard['gtl'][t2].mean() - base), p_tl=float(guard['tl'][t2].mean() - base),
+                           p_iso=float(guard['iso'][t2].mean() - base))
             out.append(row)
     return out
 
@@ -265,12 +310,12 @@ def report(df):
         if not len(v):
             return (-9999, -9999, -9999)
         return tuple(int(round(1000 * x)) for x in np.percentile(v, [50, 25, 75]))
+    pc = lambda b: int(round(100 * float(np.mean(b))))
     d = df.copy()
     for c in ('raw', 'iso', 'taillin'):
         d['g_' + c] = (d[c] - d.realized) / d.ceiling
-    if 'p_guard' in d.columns:
-        d['g_praw'] = (d.p_raw - d.p_realized) / d.p_ceiling
-        d['g_guard'] = (d.p_guard - d.p_realized) / d.p_ceiling
+    for c in ('raw', 'giso', 'gtl', 'tl', 'iso'):
+        d['gp_' + c] = (d['p_' + c] - d.p_realized) / d.p_ceiling
     for task in TASKS:
         for split in ('rand', 'low'):
             for k in SURR:
@@ -278,21 +323,23 @@ def report(df):
                 if not len(m):
                     continue
                 a = m.groupby('seed', as_index=False).median(numeric_only=True)
-                s = 'AK %s %s %s n %d tau %d rho %d captured %d | raw %d %d %d | iso %d %d %d | tail %d %d %d | over %d' % (
-                    (task, split, k, int(a.n.iloc[0]), int(round(1000 * a.tau.iloc[0])), q3(a.rho)[0], q3(a.captured)[0])
-                    + q3(a.g_raw) + q3(a.g_iso) + q3(a.g_taillin) + (int(round(100 * float((a.g_raw > 0).mean()))),))
-                if 'g_guard' in a.columns and a.g_guard.notna().any():
-                    s += ' | praw %d guard %d' % (q3(a.g_praw)[0], q3(a.g_guard)[0])
-                emit(s)
+                emit('AK2 %s %s %s rho %d cap %d | raw %d %d %d | iso %d %d %d | tl %d %d %d | over %d | isowin %d tlwin %d' % (
+                    (task, split, k, q3(a.rho)[0], q3(a.captured)[0]) + q3(a.g_raw) + q3(a.g_iso) + q3(a.g_taillin)
+                    + (pc(a.g_raw > 0), pc(a.g_iso.abs() < a.g_raw.abs()), pc(a.g_taillin.abs() < a.g_raw.abs()))))
+                emit('AK2p %s %s %s | praw %d %d %d | giso %d %d %d | gtl %d %d %d | gisowin %d gtlwin %d' % (
+                    (task, split, k) + q3(a.gp_raw) + q3(a.gp_giso) + q3(a.gp_gtl)
+                    + (pc(a.gp_giso.abs() < a.gp_raw.abs()), pc(a.gp_gtl.abs() < a.gp_raw.abs()))))
     print('AKMD5 ' + hashlib.md5('\n'.join(lines).encode()).hexdigest()[:8], flush=True)
 
 
 if __name__ == '__main__':
     import pandas as pd
     from multiprocessing import Pool
+    if len(sys.argv) > 1 and sys.argv[1] == 'report':
+        report(pd.read_csv(OUT)); print('PROBE_AK_DONE', flush=True); sys.exit(0)
     download()
     jobs = []
-    for t in TASKS:
+    for t in (os.environ.get('PROBEAK_TASKS', '').split(',') if os.environ.get('PROBEAK_TASKS') else TASKS):
         try:
             X, y = load(t); print('loaded', t, X.shape, round(float(y.mean()), 3), flush=True)
         except Exception as e:
