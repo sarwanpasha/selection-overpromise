@@ -259,6 +259,7 @@ if __name__ == '__main__':
         sys.exit(0)
     T, y = load_tokens(task)
     A = TASKS[task][2]; mode = TASKS[task][3]
+    G['A'] = A
     print('%s rows %d length %d alphabet %d' % (task, len(y), T.shape[1], A), flush=True)
     oracle, info = build_oracle(T, y, A, mode)
     print('oracle %s rho %.3f r2 %.3f' % (info['oracle'], info['rho'], info['r2']), flush=True)

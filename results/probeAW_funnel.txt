@@ -1,0 +1,17 @@
+Probe AW -- assay funnel, ProteinGym v1.3 substitution assays
+alina, verified md5 AWMD5 d40a4c60
+
+AWfunnel files 217
+AWfunnel readable removed 0 left 217
+AWfunnel rows>=200 removed 3 left 214 | B2L11_HUMAN_Dutta_2010_bindi,NPC1_HUMA...
+AWfunnel parsed>=200 removed 0 left 214
+AWfunnel finite>=200 removed 0 left 214
+AWfunnel varying removed 0 left 214
+AWfunnel singles>=300 removed 15 left 199 | AICDA_HUMAN_Gajula_2014_3cyc,BRCA2...
+AWfunnel split_ok removed 0 left 199
+AWfunnel calib_ok removed 0 left 199
+AWfunnel ceiling_ok removed 1 left 198 | CCDB_ECOLI_Tripathi_2016.csv
+AWfunnel campaign_ok removed 9 left 189 | ENV_HV1B9_DuenasDecamp_2016.,ERBB2_HUM...
+AWkept static 198 campaign 189
+AWsizes median rows 2339 singles 1346
+AWMD5 d40a4c60
