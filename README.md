@@ -22,6 +22,7 @@ On ProteinGym substitution assays, `results/verified_numbers.txt` records, after
 - `figures/` — plots written by the synthetic-grid and recalibration plotting scripts.
 - `LICENSE` — MIT license.
 - `.gitignore` — ignores `__pycache__/`.
+- `.python-version` — the Python series the recorded runs used (3.10).
 - `requirements.txt` — third-party imports used by the scripts.
 
 ### `theory/`
@@ -32,6 +33,8 @@ On ProteinGym substitution assays, `results/verified_numbers.txt` records, after
 
 ### `experiments/`
 
+- `experiments/minimal_example.py` is the self-contained example shown under "Minimal working example" below. It needs no data files.
+- `experiments/probeC.py` (Probe C) is the first-pass selection run: a ridge surrogate per assay, top-`K` selection from the held-out pool, and the predicted, realized, and ceiling gains. It writes `probeC.csv` and `probeC_rows.jsonl`.
 - `experiments/recalibration_rules.py` (Probe E) fits the additive ridge surrogate and tests calibration, lower-confidence-bound, and shrinkage selection rules.
 - `experiments/diversity_rules.py` (Probe G) tests position-capped batch selection against greedy top-`K`.
 - `experiments/conditional_mean_recalibration.py` (Probe H) fits linear, isotonic, binned, and Tweedie forecasts on a held-out slice of the training data.
@@ -90,7 +93,7 @@ On ProteinGym substitution assays, `results/verified_numbers.txt` records, after
 - `finite_n.py` compares the closed form with finite libraries of size `N` and batches of size `K`.
 - `test_probeAC.py`, `test_probeAD.py`, `test_probeAE.py`, and `test_probeAF.py` are synthetic checks of the pilot rules.
 
-Several later scripts import `probeE` and `probeH`. Those module files are not in this repository. The matching implementations that are present are `experiments/recalibration_rules.py` (`parse`, `featurize`, `ridge_fit`, `predict`) and `experiments/conditional_mean_recalibration.py` (`tail_index`, and isotonic fitting inside that script). The first-pass selection run that produced the `probeC` summaries is also not present as a script; its recorded numbers are in `results/verified_numbers.txt` and `results/fig1_quartiles.txt`.
+Several later scripts import `probeE` and `probeH`. `experiments/probeE.py` is a byte-identical copy of `experiments/recalibration_rules.py`, and `experiments/probeH.py` is a byte-identical copy of `experiments/conditional_mean_recalibration.py`, under the module names those imports use. The same two files are repeated in `experiments/gaps/`, because each script adds only its own directory to the import path. The recorded numbers of the first-pass selection run (`experiments/probeC.py`) are in `results/verified_numbers.txt` and `results/fig1_quartiles.txt`.
 
 ## Script to result file
 
@@ -98,7 +101,7 @@ The scripts write CSV or report files in the working directory. The files under 
 
 | Script | Recorded result |
 | --- | --- |
-| First-pass selection run (Probe C; script not in this repository) | `results/verified_numbers.txt`, `results/fig1_quartiles.txt` |
+| `experiments/probeC.py` (Probe C) | `results/verified_numbers.txt`, `results/fig1_quartiles.txt` |
 | `experiments/recalibration_rules.py` (Probe E) | cell-level summary in `results/verified_numbers.txt` |
 | `experiments/diversity_rules.py` (Probe G) | cell-level summary in `results/verified_numbers.txt` |
 | `experiments/conditional_mean_recalibration.py` (Probe H) | `results/probeH_217.txt` |
@@ -136,9 +139,30 @@ The scripts write CSV or report files in the working directory. The files under 
 | `experiments/gaps/finite_n.py` | `results/finite_n_simulation.txt`, `experiments/gaps/finite_n_out.txt` |
 | `experiments/gaps/fig1_quartiles.py` | `results/fig1_quartiles.txt` |
 
+## Minimal working example
+
+`experiments/minimal_example.py` reproduces the effect and the correction on simulated data. It needs only `numpy` and `scikit-learn`, reads no files, and finishes in about 2 seconds:
+
+```bash
+python -m pip install numpy scikit-learn
+python experiments/minimal_example.py
+```
+
+It builds a library of 20,000 candidates whose outcome has a compressed, Gaussian, or long upper tail, fits a ridge surrogate on 1,500 of them, selects the 20 highest-scoring candidates from the pool, and compares three forecasts of the batch mean with what the batch delivers. Gaps are (forecast − realized) / ceiling, averaged over 20 seeds. Expected output:
+
+```text
+library 20000, train 1500, held-out slice 1500, top-20 selection, 20 seeds
+outcome shape            tau  forecast  realized  gap reported  gap isotonic  gap tail-linear
+compressed upper tail   0.62     3.733     1.986        +0.666        +0.045           +0.156
+Gaussian                1.00     3.390     3.373        +0.006        -0.028           -0.003
+long upper tail         1.62     4.164     9.317        -0.512        -0.119           -0.339
+```
+
+The `tau` column is the tail-compression index computed from training outcomes alone. With a compressed tail (`tau` below 1) the reported score overpromises by 67% of the ceiling, with a Gaussian outcome the gap is near zero, and with a long tail (`tau` above 1) the sign flips. Both recalibrated forecasts shrink the gap while the selected batch stays the same. On these simulated curves isotonic regression is the closer of the two; the comparison on real assays, where the tail-linear estimator is closer, is in `results/probeAQ_static.txt`.
+
 ## Reproducing
 
-The repository does not record a required Python version. The scripts import the packages listed in `requirements.txt`. `biopython` is used only for BLOSUM62 in `experiments/recalibration_rules.py`; that script falls back to a match/mismatch score if the import fails. `torch` and `transformers` are required for the embedding and reward-model probes. `matplotlib` is required for the two plotting scripts.
+The recorded runs used Python 3.10.22, and `.python-version` pins the 3.10 series. The scripts import the packages listed in `requirements.txt`. `biopython` is used only for BLOSUM62 in `experiments/recalibration_rules.py`; that script falls back to a match/mismatch score if the import fails. `torch` and `transformers` are required for the embedding and reward-model probes. `matplotlib` is required for the two plotting scripts.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -156,6 +180,7 @@ python experiments/gaps/finite_n.py
 ProteinGym runs expect a directory of per-assay CSV files. After unpacking the substitution archive, the usual layout is a directory named `DMS_ProteinGym_substitutions`:
 
 ```bash
+python experiments/probeC.py DMS_ProteinGym_substitutions
 python experiments/recalibration_rules.py DMS_ProteinGym_substitutions
 python experiments/diversity_rules.py DMS_ProteinGym_substitutions
 python experiments/conditional_mean_recalibration.py DMS_ProteinGym_substitutions
@@ -163,7 +188,7 @@ python experiments/tail_weighted_real_assays.py DMS_ProteinGym_substitutions
 python experiments/tail_index.py DMS_ProteinGym_substitutions
 ```
 
-Later ProteinGym probes take the same assay directory. Run them from `experiments/gaps/` so that sibling imports resolve, after placing the earlier modules those scripts import on `PYTHONPATH`:
+Later ProteinGym probes take the same assay directory. Run them from `experiments/gaps/`. The `probeE` and `probeH` modules they import are in that directory, so no `PYTHONPATH` change is needed:
 
 ```bash
 cd experiments/gaps
