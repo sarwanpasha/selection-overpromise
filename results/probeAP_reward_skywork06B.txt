@@ -1,0 +1,27 @@
+Probe AP: Skywork-Reward-V2-Qwen3-0.6B on HelpSteer and HelpSteer2 (4000 responses each), 20 seeds; rm: reward scalar affinely calibrated; rmh: ridge head on final hidden state; x1000, median and quartiles over seeds
+APpool: best of n over pooled candidates: n: raw median, 25%, 75%, tail-linear median, % seeds overstating
+AP helpsteer helpfulness rm topk rho 348 cap 515 | raw 209 182 286 | iso 89 40 180 | tl -23 -98 36 | over 100 | isowin 90 tlwin 95
+AP helpsteer helpfulness rm bestn rho 348 cap 413 | raw -115 -162 -88 | iso -146 -164 -46 | tl -158 -186 -67 | over 0 | isowin 55 tlwin 45
+APpool helpsteer helpfulness rm | 2: 19 -22 82 -21 60 | 4: 62 0 101 -15 75 | 8: 102 55 160 2 95 | 16: 139 119 231 38 100 | 32: 225 164 259 22 100 | 64: 233 189 285 -15 95
+AP helpsteer helpfulness rmh topk rho 401 cap 420 | raw 361 281 478 | iso 82 42 179 | tl -12 -83 66 | over 100 | isowin 95 tlwin 95
+AP helpsteer helpfulness rmh bestn rho 401 cap 497 | raw -110 -140 -35 | iso -151 -184 -94 | tl -169 -208 -112 | over 20 | isowin 25 tlwin 25
+APpool helpsteer helpfulness rmh | 2: 63 17 128 1 80 | 4: 108 67 185 7 90 | 8: 168 78 240 -6 100 | 16: 200 141 303 -11 100 | 32: 299 214 390 -4 100 | 64: 363 302 450 -42 100
+AP helpsteer correctness rm topk rho 333 cap 503 | raw 256 176 314 | iso 107 16 241 | tl 8 -86 88 | over 100 | isowin 90 tlwin 85
+AP helpsteer correctness rm bestn rho 333 cap 409 | raw -126 -161 -88 | iso -94 -145 -42 | tl -115 -169 -60 | over 0 | isowin 55 tlwin 55
+APpool helpsteer correctness rm | 2: 18 -50 48 7 55 | 4: 27 -4 85 -6 70 | 8: 75 40 123 3 90 | 16: 144 105 228 26 95 | 32: 210 159 291 54 100 | 64: 206 143 276 -23 100
+AP helpsteer correctness rmh topk rho 376 cap 514 | raw 305 165 378 | iso 61 2 241 | tl -29 -110 30 | over 100 | isowin 85 tlwin 90
+AP helpsteer correctness rmh bestn rho 376 cap 463 | raw -90 -124 -14 | iso -103 -137 -83 | tl -116 -150 -98 | over 20 | isowin 40 tlwin 40
+APpool helpsteer correctness rmh | 2: 83 21 138 20 80 | 4: 112 76 159 9 100 | 8: 145 81 227 10 100 | 16: 233 131 283 -2 100 | 32: 268 173 343 -13 100 | 64: 336 227 428 16 95
+AP helpsteer2 helpfulness rm topk rho 333 cap 579 | raw 364 326 423 | iso 60 7 161 | tl -47 -174 46 | over 100 | isowin 100 tlwin 100
+AP helpsteer2 helpfulness rm bestn rho 333 cap 437 | raw -158 -170 -139 | iso -156 -220 -107 | tl -167 -240 -129 | over 0 | isowin 55 tlwin 40
+APpool helpsteer2 helpfulness rm | 2: 22 -5 49 -2 70 | 4: 55 26 104 -25 85 | 8: 106 94 147 -11 100 | 16: 183 160 248 -27 100 | 32: 269 235 317 -43 100 | 64: 332 279 417 13 100
+AP helpsteer2 helpfulness rmh topk rho 388 cap 636 | raw 308 237 458 | iso 46 -35 253 | tl 35 -97 132 | over 100 | isowin 95 tlwin 90
+AP helpsteer2 helpfulness rmh bestn rho 388 cap 433 | raw -134 -173 -103 | iso -132 -200 -97 | tl -139 -216 -112 | over 0 | isowin 55 tlwin 50
+APpool helpsteer2 helpfulness rmh | 2: 38 -12 100 -6 65 | 4: 52 2 83 -15 75 | 8: 99 50 172 -23 90 | 16: 170 98 233 6 100 | 32: 239 179 336 42 100 | 64: 255 169 426 -5 100
+AP helpsteer2 correctness rm topk rho 331 cap 583 | raw 477 405 519 | iso 79 6 173 | tl -26 -161 63 | over 100 | isowin 100 tlwin 100
+AP helpsteer2 correctness rm bestn rho 331 cap 442 | raw -143 -168 -116 | iso -155 -201 -93 | tl -166 -226 -110 | over 0 | isowin 45 tlwin 40
+APpool helpsteer2 correctness rm | 2: 24 -18 62 4 55 | 4: 60 35 89 -26 95 | 8: 131 113 165 -14 100 | 16: 226 196 275 -29 100 | 32: 334 289 382 -37 100 | 64: 412 354 489 3 100
+AP helpsteer2 correctness rmh topk rho 392 cap 708 | raw 281 242 448 | iso 101 9 148 | tl -24 -110 34 | over 100 | isowin 90 tlwin 85
+AP helpsteer2 correctness rmh bestn rho 392 cap 452 | raw -116 -183 -70 | iso -118 -186 -79 | tl -131 -200 -91 | over 0 | isowin 50 tlwin 50
+APpool helpsteer2 correctness rmh | 2: 26 -6 116 11 70 | 4: 56 17 118 0 80 | 8: 101 62 165 -18 90 | 16: 169 111 267 -4 90 | 32: 238 165 352 -28 95 | 64: 292 196 368 -65 100
+APMD5 55d10f60 (transcription verified)
