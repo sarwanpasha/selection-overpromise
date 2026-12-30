@@ -1,0 +1,29 @@
+Probe AR: measured gap and tail slope against the values implied by a Gaussian copula with each dataset's own quantile function and rank accuracy; x1000; correlations are Spearman with floor(log10 p)
+ARpg n 198 | gap 158 cgap 170 | tslope 641 cslope 654 | dslope -65 -424 228
+ARpg corr gap~cgap 646 -25 | gap~tau -370 -8 | gap~tslope -526 -15 | resid~dslope -556 -17 | gap~dslope 22 -1
+ARpg r2 cgap 546 | cgap+dslope 549 | coef cgap 419 dslope -11
+ARpg tercile 1 n 66 absdslope 84 | gap~tau -289 -2 | gap~cgap 763 -14 | absresid 88
+ARpg tercile 2 n 66 absdslope 293 | gap~tau -147 -1 | gap~cgap 738 -12 | absresid 115
+ARpg tercile 3 n 66 absdslope 748 | gap~tau -505 -5 | gap~cgap 421 -4 | absresid 167
+ARo db:ant ens tau 500 rho 814 | gap 78 cgap 765 | tslope 950 cslope 329 | dslope 620 resid -687
+ARo db:ant ridge tau 500 rho 785 | gap 352 cgap 691 | tslope -114 cslope 350 | dslope -465 resid -338
+ARo db:dkitty ens tau 599 rho 943 | gap 56 cgap 3416 | tslope 708 cslope 106 | dslope 602 resid -3360
+ARo db:dkitty ridge tau 599 rho 842 | gap 1314 cgap 3006 | tslope -354 cslope 138 | dslope -493 resid -1692
+ARo db:superconductor ens tau 682 rho 907 | gap 69 cgap -50 | tslope 969 cslope 963 | dslope 6 resid 118
+ARo db:superconductor ridge tau 682 rho 788 | gap 1294 cgap -68 | tslope -46 cslope 1078 | dslope -1125 resid 1361
+ARo db:tfbind8 ens tau 1088 rho 752 | gap 90 cgap -23 | tslope 805 cslope 1126 | dslope -322 resid 113
+ARo db:tfbind8 ridge tau 1088 rho 487 | gap 38 cgap -59 | tslope 619 cslope 1153 | dslope -534 resid 97
+ARo db:utr ens tau 605 rho 251 | gap 239 cgap 76 | tslope 531 cslope 825 | dslope -294 resid 163
+ARo db:utr ridge tau 605 rho 257 | gap 297 cgap 88 | tslope 486 cslope 785 | dslope -299 resid 208
+ARo md:materials-superconductor ens tau 682 rho 934 | gap 46 cgap -35 | tslope 913 cslope 948 | dslope -35 resid 81
+ARo md:materials-superconductor ridge tau 682 rho 840 | gap 82 cgap -76 | tslope 1375 cslope 1054 | dslope 320 resid 158
+ARo md:molecules-aquatox ens tau 1222 rho 673 | gap -70 cgap -38 | tslope 1223 cslope 1159 | dslope 64 resid -32
+ARo md:molecules-aquatox ridge tau 1222 rho 659 | gap 133 cgap -37 | tslope 296 cslope 1147 | dslope -851 resid 170
+ARo md:molecules-fishtox ens tau 1317 rho 791 | gap 105 cgap -62 | tslope 172 cslope 1294 | dslope -1122 resid 167
+ARo md:molecules-fishtox ridge tau 1317 rho 760 | gap 86 cgap -53 | tslope 143 cslope 1257 | dslope -1114 resid 139
+ARo md:molecules-solubility ens tau 893 rho 894 | gap 4 cgap 158 | tslope 838 cslope 636 | dslope 201 resid -154
+ARo md:molecules-solubility ridge tau 893 rho 830 | gap 118 cgap 137 | tslope 422 cslope 678 | dslope -255 resid -19
+ARo md:peptides-amp-ecoli ens tau 966 rho 531 | gap 278 cgap -10 | tslope 53 cslope 1024 | dslope -971 resid 288
+ARo md:peptides-amp-ecoli ridge tau 966 rho 480 | gap 614 cgap -6 | tslope -134 cslope 1025 | dslope -1159 resid 620
+ARo corr n 20 gap~cgap 162 -1 | gap~tau -220 -1 | resid~dslope -654 -3 | gap~tslope -826 -6
+ARMD5 5134c96c (transcription verified)

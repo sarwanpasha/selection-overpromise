@@ -1,0 +1,28 @@
+Probe AS: TF-Bind-8 offline MBO, evolutionary search against each surrogate, 128 designs scored by the exact oracle, 10 seeds
+values x1000 as median, 25%, 75% over seeds; ASp: guarded pilot rule after the oracle scores m designs
+AS ridge smax 949 smed 689 off 439 novel 992 cap 596 | raw -469 -482 -446 | iso -480 -496 -438 | tl -506 -525 -481 | over 0 | isowin 40 tlwin 0
+ASp ridge 5 | raw -494 -521 -480 | giso -59 -145 -1 | gtl -59 -145 -1 | plin -77 piso -2 | gisowin 90 gtlwin 80
+ASp ridge 10 | raw -491 -513 -482 | giso -85 -105 48 | gtl -85 -105 48 | plin -21 piso 22 | gisowin 100 gtlwin 100
+ASp ridge 20 | raw -489 -507 -452 | giso -37 -101 2 | gtl -37 -101 2 | plin -22 piso 11 | gisowin 100 gtlwin 100
+ASp ridge 40 | raw -489 -500 -443 | giso -47 -125 2 | gtl -47 -125 2 | plin -27 piso 8 | gisowin 100 gtlwin 100
+AS gpw smax 975 smed 805 off 439 novel 1000 cap 762 | raw -640 -657 -630 | iso -655 -679 -612 | tl -649 -698 -615 | over 0 | isowin 30 tlwin 20
+ASp gpw 5 | raw -647 -674 -625 | giso -40 -80 6 | gtl -40 -80 6 | plin -8 piso 10 | gisowin 90 gtlwin 90
+ASp gpw 10 | raw -648 -674 -626 | giso -18 -27 19 | gtl -18 -27 19 | plin 0 piso 29 | gisowin 100 gtlwin 100
+ASp gpw 20 | raw -658 -675 -615 | giso -7 -55 3 | gtl -7 -55 3 | plin -8 piso 2 | gisowin 100 gtlwin 100
+ASp gpw 40 | raw -632 -648 -620 | giso -3 -30 20 | gtl -3 -30 20 | plin -3 piso 7 | gisowin 100 gtlwin 100
+AS ens smax 975 smed 806 off 439 novel 1000 cap 747 | raw -570 -615 -550 | iso -637 -682 -586 | tl -627 -663 -592 | over 0 | isowin 0 tlwin 0
+ASp ens 5 | raw -586 -632 -563 | giso -9 -43 55 | gtl -9 -43 55 | plin 34 piso 44 | gisowin 100 gtlwin 100
+ASp ens 10 | raw -587 -632 -560 | giso -53 -65 9 | gtl -53 -65 9 | plin 22 piso 32 | gisowin 100 gtlwin 100
+ASp ens 20 | raw -587 -616 -571 | giso -20 -84 44 | gtl -20 -84 44 | plin -31 piso 9 | gisowin 100 gtlwin 100
+ASp ens 40 | raw -578 -623 -551 | giso -3 -64 18 | gtl -3 -64 18 | plin -3 piso 18 | gisowin 100 gtlwin 100
+AS coms smax 979 smed 698 off 439 novel 938 cap 585 | raw -375 -457 -301 | iso -497 -580 -436 | tl -518 -627 -453 | over 0 | isowin 0 tlwin 0
+ASp coms 5 | raw -380 -466 -301 | giso -196 -523 6 | gtl -196 -540 6 | plin -119 piso 22 | gisowin 50 gtlwin 50
+ASp coms 10 | raw -380 -466 -302 | giso -28 -149 52 | gtl -28 -149 52 | plin -46 piso 68 | gisowin 80 gtlwin 80
+ASp coms 20 | raw -364 -442 -301 | giso -50 -73 92 | gtl -50 -73 92 | plin -8 piso 48 | gisowin 100 gtlwin 100
+ASp coms 40 | raw -367 -429 -306 | giso 45 -2 100 | gtl 45 -2 100 | plin 49 piso 89 | gisowin 100 gtlwin 100
+AS roma smax 987 smed 818 off 439 novel 988 cap 735 | raw -405 -438 -390 | iso -637 -673 -615 | tl -655 -724 -620 | over 0 | isowin 0 tlwin 0
+ASp roma 5 | raw -420 -444 -384 | giso -120 -197 43 | gtl -120 -197 43 | plin 96 piso 20 | gisowin 90 gtlwin 90
+ASp roma 10 | raw -420 -443 -385 | giso 2 -104 56 | gtl 2 -104 56 | plin 28 piso 24 | gisowin 100 gtlwin 100
+ASp roma 20 | raw -428 -460 -408 | giso -17 -69 38 | gtl -17 -69 38 | plin 15 piso 18 | gisowin 100 gtlwin 100
+ASp roma 40 | raw -413 -423 -400 | giso -4 -85 40 | gtl -4 -85 40 | plin -9 piso 16 | gisowin 100 gtlwin 100
+ASMD5 9606fc01 (transcription verified)

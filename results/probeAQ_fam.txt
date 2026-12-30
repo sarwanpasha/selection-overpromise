@@ -1,0 +1,7 @@
+Probe AQ fam: surrogate families with tail-linear recalibration, 198 assays; x1000; sgn and abs give raw, iso, tl each as median with 95% bootstrap interval
+AQfam ridge n 198 : sgn 158 124 185 64 53 79 6 -3 20 | abs 158 125 183 72 57 83 54 44 66 | over 90 82 54 | tl-raw 82/18 -20 | tl-iso 64/36 -6
+AQfam ens n 198 : sgn 101 84 135 58 45 72 11 -5 21 | abs 123 101 144 69 59 82 49 43 58 | over 79 79 54 | tl-raw 68/32 -13 | tl-iso 63/37 -5
+AQfam hgb n 198 : sgn 152 133 167 65 47 88 31 18 52 | abs 152 132 167 80 63 102 74 60 83 | over 88 78 64 | tl-raw 76/24 -16 | tl-iso 61/39 -3
+AQfam rf n 198 : sgn 12 -10 36 70 58 86 24 4 38 | abs 93 78 105 80 70 91 64 52 72 | over 55 80 60 | tl-raw 61/39 -6 | tl-iso 62/38 -5
+AQfam knn n 198 : sgn 96 72 120 82 64 99 -2 -23 12 | abs 103 87 125 92 77 106 70 55 88 | over 81 80 49 | tl-raw 65/35 -4 | tl-iso 58/42 -3
+AQMD5_fam 0ae3813c (transcription verified)

@@ -1,0 +1,103 @@
+Probe AK (rerun with RoMA): Design-Bench held-out designs, 10 seeds; x1000 as median, 25%, 75% over seeds; isowin/tlwin: share of seeds improved over the reported score
+AK2p: on candidates outside a 20-design pilot: reported, guarded rule with isotonic default (giso), guarded rule with tail-linear default (gtl)
+AK2 tfbind8 rand ridge rho 488 cap 434 | raw 39 11 67 | iso 48 5 77 | tl 20 -18 81 | over 100 | isowin 40 tlwin 30
+AK2p tfbind8 rand ridge | praw 39 12 67 | giso 48 5 77 | gtl 20 -45 67 | gisowin 40 gtlwin 30
+AK2 tfbind8 rand gpw rho 723 cap 858 | raw 18 14 33 | iso 22 -9 44 | tl 55 43 66 | over 100 | isowin 40 tlwin 10
+AK2p tfbind8 rand gpw | praw 18 14 33 | giso 22 7 35 | gtl 46 37 61 | gisowin 30 gtlwin 20
+AK2 tfbind8 rand ens rho 752 cap 903 | raw 75 67 89 | iso 24 21 41 | tl 122 106 159 | over 100 | isowin 100 tlwin 0
+AK2p tfbind8 rand ens | praw 75 67 89 | giso 27 21 48 | gtl 95 67 186 | gisowin 90 gtlwin 30
+AK2 tfbind8 rand coms rho 734 cap 916 | raw -31 -48 -4 | iso 8 -21 23 | tl 114 92 120 | over 20 | isowin 60 tlwin 10
+AK2p tfbind8 rand coms | praw -31 -48 -4 | giso 8 -21 23 | gtl 97 42 115 | gisowin 60 gtlwin 30
+AK2 tfbind8 rand roma rho 722 cap 923 | raw 135 104 141 | iso 10 4 25 | tl 127 111 146 | over 100 | isowin 100 tlwin 40
+AK2p tfbind8 rand roma | praw 135 104 141 | giso 31 3 93 | gtl 112 3 144 | gisowin 70 gtlwin 40
+AK2 tfbind8 low ridge rho 86 cap 550 | raw -397 -401 -393 | iso -389 -394 -385 | tl -429 -438 -423 | over 0 | isowin 80 tlwin 0
+AK2p tfbind8 low ridge | praw -397 -401 -392 | giso 41 18 111 | gtl 41 18 111 | gisowin 100 gtlwin 100
+AK2 tfbind8 low gpw rho 379 cap 760 | raw -581 -596 -572 | iso -593 -596 -547 | tl -595 -621 -568 | over 0 | isowin 70 tlwin 40
+AK2p tfbind8 low gpw | praw -581 -596 -571 | giso -92 -145 -35 | gtl -92 -145 -35 | gisowin 100 gtlwin 100
+AK2 tfbind8 low ens rho 323 cap 752 | raw -530 -535 -526 | iso -581 -585 -556 | tl -576 -583 -571 | over 0 | isowin 0 tlwin 0
+AK2p tfbind8 low ens | praw -530 -535 -526 | giso -74 -208 24 | gtl -74 -208 24 | gisowin 100 gtlwin 100
+AK2 tfbind8 low coms rho 296 cap 648 | raw -399 -414 -378 | iso -490 -526 -476 | tl -543 -549 -523 | over 0 | isowin 0 tlwin 0
+AK2p tfbind8 low coms | praw -399 -414 -378 | giso -85 -145 2 | gtl -85 -145 2 | gisowin 100 gtlwin 100
+AK2 tfbind8 low roma rho 404 cap 780 | raw -384 -396 -359 | iso -608 -638 -590 | tl -638 -651 -623 | over 0 | isowin 0 tlwin 0
+AK2p tfbind8 low roma | praw -384 -396 -359 | giso -27 -244 33 | gtl -27 -244 33 | gisowin 90 gtlwin 90
+AK2 superconductor rand ridge rho 787 cap 384 | raw 1028 873 1139 | iso 226 189 300 | tl 179 150 204 | over 100 | isowin 100 tlwin 100
+AK2p superconductor rand ridge | praw 1027 874 1140 | giso 231 189 310 | gtl 246 150 360 | gisowin 90 gtlwin 90
+AK2 superconductor rand gpw rho 875 cap 834 | raw 96 44 150 | iso 40 -9 97 | tl 34 -29 99 | over 100 | isowin 90 tlwin 80
+AK2p superconductor rand gpw | praw 98 44 151 | giso 67 11 124 | gtl 64 -29 104 | gisowin 60 gtlwin 60
+AK2 superconductor rand ens rho 911 cap 901 | raw 60 40 71 | iso 12 2 52 | tl 17 6 41 | over 100 | isowin 90 tlwin 90
+AK2p superconductor rand ens | praw 60 40 71 | giso 51 20 107 | gtl 56 16 132 | gisowin 50 gtlwin 40
+AK2 superconductor rand coms rho 908 cap 916 | raw 19 -41 70 | iso 33 16 51 | tl 52 25 71 | over 70 | isowin 70 tlwin 60
+AK2p superconductor rand coms | praw 19 -41 70 | giso 44 16 75 | gtl 64 53 89 | gisowin 50 gtlwin 50
+AK2 superconductor rand roma rho 916 cap 923 | raw 16 -10 65 | iso 10 -8 28 | tl 14 6 52 | over 60 | isowin 70 tlwin 70
+AK2p superconductor rand roma | praw 16 -10 64 | giso 22 -8 80 | gtl 22 5 80 | gisowin 30 gtlwin 40
+AK2 superconductor low ridge rho -48 cap 472 | raw -230 -237 -224 | iso -368 -376 -362 | tl -372 -386 -362 | over 0 | isowin 0 tlwin 0
+AK2p superconductor low ridge | praw -229 -237 -223 | giso -27 -251 -9 | gtl -27 -251 -9 | gisowin 70 gtlwin 70
+AK2 superconductor low gpw rho -28 cap 491 | raw -318 -360 -286 | iso -333 -419 -295 | tl -339 -435 -318 | over 0 | isowin 10 tlwin 0
+AK2p superconductor low gpw | praw -309 -360 -286 | giso -12 -47 84 | gtl -12 -47 84 | gisowin 90 gtlwin 90
+AK2 superconductor low ens rho 61 cap 500 | raw -285 -290 -235 | iso -347 -361 -306 | tl -324 -341 -298 | over 0 | isowin 0 tlwin 0
+AK2p superconductor low ens | praw -285 -289 -235 | giso 263 6 294 | gtl 263 6 294 | gisowin 50 gtlwin 50
+AK2 superconductor low coms rho -12 cap 434 | raw -254 -288 -214 | iso -290 -325 -240 | tl -284 -303 -241 | over 0 | isowin 10 tlwin 10
+AK2p superconductor low coms | praw -254 -283 -214 | giso 10 -229 109 | gtl 10 -229 109 | gisowin 60 gtlwin 60
+AK2 superconductor low roma rho 26 cap 477 | raw -280 -294 -235 | iso -319 -349 -303 | tl -317 -324 -285 | over 0 | isowin 0 tlwin 0
+AK2p superconductor low roma | praw -278 -294 -235 | giso -87 -215 189 | gtl -87 -215 189 | gisowin 70 gtlwin 70
+AK2 ant rand ridge rho 785 cap 537 | raw 264 231 324 | iso 158 86 255 | tl 165 80 281 | over 100 | isowin 100 tlwin 100
+AK2p ant rand ridge | praw 266 231 324 | giso 158 88 282 | gtl 167 80 296 | gisowin 80 gtlwin 90
+AK2 ant rand gpw rho 807 cap 732 | raw 72 36 81 | iso 97 51 125 | tl 41 4 80 | over 100 | isowin 20 tlwin 60
+AK2p ant rand gpw | praw 74 36 81 | giso 90 48 152 | gtl 63 22 93 | gisowin 20 gtlwin 40
+AK2 ant rand ens rho 814 cap 773 | raw 50 17 66 | iso 63 31 89 | tl 42 27 56 | over 80 | isowin 30 tlwin 50
+AK2p ant rand ens | praw 50 17 65 | giso 67 31 89 | gtl 52 30 82 | gisowin 30 gtlwin 40
+AK2 ant rand coms rho 812 cap 774 | raw 34 9 57 | iso 41 31 66 | tl 19 -16 35 | over 80 | isowin 30 tlwin 70
+AK2p ant rand coms | praw 34 9 57 | giso 41 32 60 | gtl 24 14 50 | gisowin 30 gtlwin 50
+AK2 ant rand roma rho 802 cap 731 | raw 140 94 160 | iso 54 40 109 | tl 44 -2 77 | over 100 | isowin 80 tlwin 100
+AK2p ant rand roma | praw 140 94 160 | giso 54 40 109 | gtl 62 43 89 | gisowin 80 gtlwin 80
+AK2 ant low ridge rho -94 cap 672 | raw -325 -340 -322 | iso -392 -429 -354 | tl -430 -464 -396 | over 0 | isowin 20 tlwin 0
+AK2p ant low ridge | praw -325 -340 -322 | giso 35 -46 146 | gtl 35 -46 146 | gisowin 100 gtlwin 100
+AK2 ant low gpw rho -114 cap 677 | raw -331 -348 -305 | iso -291 -317 -266 | tl -363 -383 -342 | over 0 | isowin 60 tlwin 30
+AK2p ant low gpw | praw -331 -348 -305 | giso -5 -24 59 | gtl -5 -24 59 | gisowin 100 gtlwin 100
+AK2 ant low ens rho -151 cap 675 | raw -302 -315 -298 | iso -293 -317 -225 | tl -332 -353 -306 | over 0 | isowin 60 tlwin 40
+AK2p ant low ens | praw -302 -315 -298 | giso 63 28 86 | gtl 63 28 86 | gisowin 100 gtlwin 100
+AK2 ant low coms rho -170 cap 696 | raw -285 -300 -255 | iso -290 -420 -245 | tl -378 -427 -333 | over 0 | isowin 30 tlwin 0
+AK2p ant low coms | praw -285 -300 -255 | giso 13 -58 89 | gtl 13 -58 89 | gisowin 100 gtlwin 100
+AK2 ant low roma rho -85 cap 678 | raw -158 -178 -80 | iso -279 -298 -255 | tl -369 -423 -348 | over 10 | isowin 0 tlwin 0
+AK2p ant low roma | praw -158 -178 -80 | giso 51 15 101 | gtl 51 15 101 | gisowin 80 gtlwin 80
+AK2 dkitty rand ridge rho 843 cap 289 | raw 1318 1253 1380 | iso 239 169 293 | tl 117 -18 150 | over 100 | isowin 100 tlwin 100
+AK2p dkitty rand ridge | praw 1321 1253 1380 | giso 239 169 294 | gtl 160 109 241 | gisowin 100 gtlwin 90
+AK2 dkitty rand gpw rho 946 cap 910 | raw -6 -20 5 | iso 33 13 46 | tl -14 -33 -5 | over 40 | isowin 30 tlwin 30
+AK2p dkitty rand gpw | praw -6 -20 6 | giso 22 8 40 | gtl -6 -15 4 | gisowin 40 gtlwin 30
+AK2 dkitty rand ens rho 943 cap 850 | raw 61 52 99 | iso 31 15 36 | tl 59 45 62 | over 90 | isowin 90 tlwin 70
+AK2p dkitty rand ens | praw 62 50 99 | giso 32 16 46 | gtl 56 50 62 | gisowin 60 gtlwin 50
+AK2 dkitty rand coms rho 945 cap 831 | raw 84 59 129 | iso 27 5 41 | tl 40 20 62 | over 100 | isowin 100 tlwin 70
+AK2p dkitty rand coms | praw 84 59 129 | giso 27 5 41 | gtl 44 20 65 | gisowin 90 gtlwin 70
+AK2 dkitty rand roma rho 942 cap 826 | raw 149 69 169 | iso 35 9 60 | tl 69 35 88 | over 100 | isowin 90 tlwin 90
+AK2p dkitty rand roma | praw 150 69 169 | giso 67 29 139 | gtl 82 42 108 | gisowin 60 gtlwin 60
+AK2 dkitty low ridge rho -324 cap 702 | raw 471 445 473 | iso -342 -357 -329 | tl -414 -427 -385 | over 100 | isowin 100 tlwin 100
+AK2p dkitty low ridge | praw 470 445 473 | giso -22 -61 22 | gtl -22 -61 22 | gisowin 100 gtlwin 100
+AK2 dkitty low gpw rho -361 cap 651 | raw -162 -183 -150 | iso -170 -189 -165 | tl -202 -216 -159 | over 0 | isowin 30 tlwin 10
+AK2p dkitty low gpw | praw -162 -183 -149 | giso 37 2 71 | gtl 37 2 71 | gisowin 100 gtlwin 100
+AK2 dkitty low ens rho -384 cap 648 | raw -28 -61 10 | iso -228 -238 -205 | tl -216 -224 -206 | over 30 | isowin 0 tlwin 0
+AK2p dkitty low ens | praw -28 -61 10 | giso 44 23 63 | gtl 44 23 63 | gisowin 30 gtlwin 30
+AK2 dkitty low coms rho -436 cap 632 | raw -94 -138 -67 | iso -190 -211 -178 | tl -188 -214 -182 | over 0 | isowin 0 tlwin 0
+AK2p dkitty low coms | praw -94 -136 -67 | giso 70 7 104 | gtl 70 7 104 | gisowin 70 gtlwin 70
+AK2 dkitty low roma rho -350 cap 648 | raw -69 -108 -38 | iso -220 -239 -208 | tl -216 -239 -196 | over 20 | isowin 0 tlwin 0
+AK2p dkitty low roma | praw -69 -108 -38 | giso 51 23 95 | gtl 51 23 95 | gisowin 60 gtlwin 60
+AK2 utr rand ridge rho 257 cap 179 | raw 240 202 310 | iso 99 -7 171 | tl 12 -58 150 | over 100 | isowin 100 tlwin 100
+AK2p utr rand ridge | praw 240 202 309 | giso 99 -27 195 | gtl -36 -74 159 | gisowin 70 gtlwin 90
+AK2 utr rand gpw rho 258 cap 138 | raw 171 123 222 | iso 204 59 267 | tl 2 -63 54 | over 100 | isowin 30 tlwin 70
+AK2p utr rand gpw | praw 171 119 222 | giso 109 27 265 | gtl 17 -63 182 | gisowin 30 gtlwin 50
+AK2 utr rand ens rho 248 cap 128 | raw 211 163 265 | iso 82 -14 234 | tl 9 -73 113 | over 100 | isowin 80 tlwin 70
+AK2p utr rand ens | praw 208 163 256 | giso 206 -5 235 | gtl 59 -65 187 | gisowin 70 gtlwin 60
+AK2 utr rand coms rho 244 cap 107 | raw 484 443 521 | iso 126 94 252 | tl 31 -75 71 | over 100 | isowin 100 tlwin 100
+AK2p utr rand coms | praw 477 443 520 | giso 272 69 379 | gtl 65 -109 304 | gisowin 60 gtlwin 60
+AK2 utr rand roma rho 254 cap 168 | raw 741 706 859 | iso 90 8 138 | tl -35 -119 80 | over 100 | isowin 100 tlwin 100
+AK2p utr rand roma | praw 741 706 859 | giso 106 49 184 | gtl 55 -67 87 | gisowin 100 gtlwin 100
+AK2 utr low ridge rho -96 cap 578 | raw -274 -277 -271 | iso -298 -328 -248 | tl -348 -379 -305 | over 0 | isowin 40 tlwin 10
+AK2p utr low ridge | praw -274 -277 -271 | giso 28 -25 82 | gtl 28 -25 82 | gisowin 100 gtlwin 100
+AK2 utr low gpw rho -80 cap 586 | raw -331 -341 -328 | iso -342 -372 -299 | tl -357 -383 -352 | over 0 | isowin 40 tlwin 30
+AK2p utr low gpw | praw -331 -341 -330 | giso 4 -44 26 | gtl 4 -44 26 | gisowin 100 gtlwin 100
+AK2 utr low ens rho -92 cap 588 | raw -310 -320 -293 | iso -314 -356 -260 | tl -355 -375 -333 | over 0 | isowin 50 tlwin 30
+AK2p utr low ens | praw -310 -320 -293 | giso 22 -12 62 | gtl 22 -12 62 | gisowin 100 gtlwin 100
+AK2 utr low coms rho -52 cap 592 | raw -136 -142 -126 | iso -343 -384 -307 | tl -395 -437 -376 | over 0 | isowin 0 tlwin 0
+AK2p utr low coms | praw -136 -142 -126 | giso 21 -64 33 | gtl 21 -64 33 | gisowin 90 gtlwin 90
+AK2 utr low roma rho -52 cap 592 | raw 46 35 53 | iso -354 -363 -331 | tl -391 -419 -372 | over 100 | isowin 0 tlwin 0
+AK2p utr low roma | praw 46 35 53 | giso -18 -86 16 | gtl -18 -86 16 | gisowin 40 gtlwin 40
+AKMD5 cd92e883 (transcription verified)

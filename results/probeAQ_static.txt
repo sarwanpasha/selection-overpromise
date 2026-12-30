@@ -1,0 +1,83 @@
+Probe AQ static: tail-linear recalibration as a first-class forecast on ProteinGym; x1000; triples are value with 95% bootstrap interval over assays
+AQabs order: raw lin iso tl tlc tr_aff pil_lin pil_iso pool giso gtl oracle; AQsgn order: raw iso tl gtl; a-b: wins/losses of a against b and floor(log10 p)
+AQt1 n 198
+AQt1_raw med 175 147 204 | mabs 249 215 290 | dabs 175 149 204 | over 93
+AQt1_lin med 137 110 158 | mabs 200 172 232 | dabs 139 120 164 | over 89 | win 778 717 833 | vraw 78/22 -18
+AQt1_iso med 63 55 74 | mabs 92 76 112 | dabs 64 58 75 | over 89 | win 813 758 869 | vraw 81/19 -24
+AQt1_tl med 17 8 27 | mabs 57 47 70 | dabs 42 34 47 | over 63 | win 869 818 914 | vraw 87/13 -29
+AQt1_tlc med 5 -3 15 | mabs 54 44 67 | dabs 37 30 44 | over 55 | win 894 848 934 | vraw 89/11 -30
+AQt1_tl_vs_iso 72/28 -12 | tl_vs_lin 84/16 -25
+AQabs f10 20 n 102 : 161 119 111 76 73 74 159 112 111 99 95 45
+AQci f10 : raw 161 125 209 | iso 111 91 129 | tl 76 59 110 | giso 99 76 130 | gtl 95 67 128 | oracle 45 39 57
+AQsgn f10 : 153 96 21 56 | over 81 80 57 69
+AQwin f10 : gtl-raw 64/33 -4 | gtl-iso 49/50 -1 | gtl-tl 23/45 -3 | gtl-giso 49/39 -1 | tl-iso 59/41 -2 | tl-raw 65/35 -5
+AQabs f30 20 n 190 : 197 165 82 61 60 85 154 85 81 87 73 40
+AQci f30 : raw 197 168 258 | iso 82 70 97 | tl 61 51 72 | giso 87 72 99 | gtl 73 60 86 | oracle 40 35 45
+AQsgn f30 : 194 76 10 36 | over 93 86 54 65
+AQwin f30 : gtl-raw 81/16 -22 | gtl-iso 55/45 -2 | gtl-tl 23/35 -2 | gtl-giso 52/41 -3 | tl-iso 57/43 -3 | tl-raw 83/17 -24
+AQabs f60 20 n 198 : 160 129 58 41 41 63 143 107 58 66 54 35
+AQci f60 : raw 160 134 189 | iso 58 48 63 | tl 41 33 51 | giso 66 57 69 | gtl 54 44 64 | oracle 35 30 40
+AQsgn f60 : 160 54 6 29 | over 90 84 55 67
+AQwin f60 : gtl-raw 79/18 -23 | gtl-iso 55/43 -1 | gtl-tl 22/35 -4 | gtl-giso 56/35 -4 | tl-iso 64/36 -5 | tl-raw 84/16 -26
+AQabs rand 5 n 198 : 165 124 60 44 42 91 228 149 61 64 52 38
+AQabs rand 10 n 198 : 164 123 61 44 41 74 187 122 60 61 55 37
+AQabs rand 20 n 198 : 165 120 59 46 44 55 162 106 62 60 49 33
+AQci rand : raw 165 133 188 | iso 59 50 72 | tl 46 38 54 | giso 60 50 73 | gtl 49 41 61 | oracle 33 29 39
+AQsgn rand : 165 54 5 16 | over 91 82 53 59
+AQwin rand : gtl-raw 79/19 -24 | gtl-iso 61/37 -3 | gtl-tl 22/32 -2 | gtl-giso 58/31 -5 | tl-iso 64/36 -6 | tl-raw 82/18 -26
+AQabs rand 40 n 198 : 163 119 56 46 45 56 143 79 58 62 48 32
+AQabs rand 80 n 198 : 163 119 54 45 43 53 140 76 54 64 50 34
+AQabs pos 5 n 198 : 210 154 132 142 127 130 249 172 127 151 149 64
+AQabs pos 10 n 198 : 206 155 129 156 130 130 184 167 131 127 135 64
+AQabs pos 20 n 198 : 207 154 145 161 135 127 135 203 148 129 133 60
+AQci pos : raw 207 168 240 | iso 145 112 159 | tl 161 123 185 | giso 129 101 161 | gtl 133 111 157 | oracle 60 48 75
+AQsgn pos : 207 104 34 75 | over 94 77 56 68
+AQwin pos : gtl-raw 69/26 -11 | gtl-iso 54/46 -1 | gtl-tl 41/31 -2 | gtl-giso 40/39 -1 | tl-iso 54/46 -1 | tl-raw 62/38 -4
+AQabs pos 40 n 198 : 201 156 120 159 137 115 127 159 138 101 110 63
+AQabs pos 80 n 198 : 209 168 144 149 141 97 113 154 122 108 99 66
+AQabs aa 5 n 198 : 166 183 212 239 293 207 207 154 162 193 162 38
+AQabs aa 10 n 198 : 166 183 214 239 293 196 161 118 141 161 144 37
+AQabs aa 20 n 198 : 169 183 216 241 290 174 147 97 114 153 141 36
+AQci aa : raw 169 132 193 | iso 216 185 236 | tl 241 205 275 | giso 153 128 168 | gtl 141 119 161 | oracle 36 32 42
+AQsgn aa : 169 -162 -82 14 | over 87 28 40 53
+AQwin aa : gtl-raw 54/39 -3 | gtl-iso 59/40 -5 | gtl-tl 60/24 -13 | gtl-giso 42/41 -1 | tl-iso 38/62 -5 | tl-raw 41/59 -5
+AQabs aa 40 n 198 : 166 183 220 245 287 192 136 90 86 112 121 38
+AQabs aa 80 n 198 : 156 183 206 239 283 170 114 84 81 89 80 36
+AQabs low 5 n 198 : 148 158 261 254 273 53 53 58 212 54 53 28
+AQabs low 10 n 198 : 152 158 260 255 276 42 38 55 190 40 40 27
+AQabs low 20 n 198 : 153 158 261 257 281 33 36 54 158 34 34 28
+AQci low : raw 153 131 173 | iso 261 241 275 | tl 257 239 283 | giso 34 28 38 | gtl 34 28 38 | oracle 28 25 31
+AQsgn low : -123 -261 -257 3 | over 22 0 0 52
+AQwin low : gtl-raw 90/10 -30 | gtl-iso 99/1 -34 | gtl-tl 99/1 -34 | gtl-giso 0/0 0 | tl-iso 39/60 -3 | tl-raw 15/85 -22
+AQabs low 40 n 198 : 150 160 261 258 282 27 28 53 118 25 25 27
+AQabs low 80 n 196 : 159 166 266 257 281 25 24 49 82 23 23 30
+AQabs multi 5 n 63 : 1285 1122 1032 1096 1032 540 426 472 948 704 933 123
+AQabs multi 10 n 63 : 1282 1135 1032 1093 1032 524 369 318 948 537 537 123
+AQabs multi 20 n 63 : 1272 1125 1033 1081 1033 433 330 234 832 266 266 113
+AQci multi : raw 1272 1062 1889 | iso 1033 598 1539 | tl 1081 678 2143 | giso 266 203 348 | gtl 266 207 351 | oracle 113 63 168
+AQsgn multi : 616 353 416 88 | over 67 65 67 62
+AQwin multi : gtl-raw 90/8 -11 | gtl-iso 81/16 -9 | gtl-tl 87/3 -10 | gtl-giso 5/14 -1 | tl-iso 17/37 -2 | tl-raw 57/43 -2
+AQabs multi 40 n 63 : 1243 1158 1063 1126 1063 407 376 218 778 326 297 100
+AQabs multi 80 n 61 : 1335 1244 1114 1191 1117 372 372 232 724 228 228 97
+AQabs m12 20 n 62 : 1099 1048 805 830 800 365 309 202 745 241 239 75
+AQci m12 : raw 1099 839 1533 | iso 805 484 1325 | tl 830 577 1358 | giso 241 180 290 | gtl 239 179 306 | oracle 75 50 124
+AQsgn m12 : 545 259 392 45 | over 66 65 66 60
+AQwin m12 : gtl-raw 90/8 -11 | gtl-iso 82/15 -9 | gtl-tl 89/2 -10 | gtl-giso 6/13 -1 | tl-iso 16/37 -3 | tl-raw 56/44 -2
+AQabs m13 20 n 6 : 4633 4298 1680 3989 1641 465 622 584 1267 488 428 449
+AQci m13 : raw 4633 1903 7752 | iso 1680 535 3298 | tl 3989 867 5327 | giso 488 159 1724 | gtl 428 152 1724 | oracle 449 211 1047
+AQsgn m13 : 4633 1680 3989 421 | over 100 100 83 83
+AQwin m13 : gtl-raw 100/0 -2 | gtl-iso 100/0 -2 | gtl-tl 83/17 -2 | gtl-giso 17/0 0 | tl-iso 17/83 -2 | tl-raw 67/33 -1
+AQabs mix 20 n 61 : 181 187 146 163 163 130 176 133 140 107 109 39
+AQci mix : raw 181 130 244 | iso 146 81 222 | tl 163 78 195 | giso 107 74 171 | gtl 109 74 177 | oracle 39 28 54
+AQsgn mix : -10 2 -5 4 | over 46 51 48 51
+AQwin mix : gtl-raw 62/34 -3 | gtl-iso 59/33 -2 | gtl-tl 52/21 -3 | gtl-giso 16/30 -2 | tl-iso 26/28 -1 | tl-raw 57/43 -1
+AQabs mm 20 n 64 : 92 90 45 42 42 43 82 85 43 48 40 26
+AQci mm : raw 92 61 114 | iso 45 36 64 | tl 42 31 53 | giso 48 33 59 | gtl 40 29 54 | oracle 26 22 31
+AQsgn mm : -15 31 5 8 | over 45 70 55 56
+AQwin mm : gtl-raw 75/23 -5 | gtl-iso 52/47 -1 | gtl-tl 28/25 -1 | gtl-giso 50/38 -1 | tl-iso 52/48 -1 | tl-raw 73/27 -5
+AQpool 5 n 855 : raw 185 171 195 iso 176 161 192 tl 183 164 204 giso 104 95 115 gtl 92 82 101 | gtl-raw 67/30 -36 | gtl-iso 64/34 -22 | gtl-tl 54/25 -32
+AQpool 10 n 855 : raw 182 171 195 iso 171 161 190 tl 183 166 202 giso 90 80 104 gtl 85 75 96 | gtl-raw 72/25 -51 | gtl-iso 66/33 -30 | gtl-tl 55/23 -41
+AQpool 20 n 855 : raw 181 168 194 iso 173 164 189 tl 181 166 202 giso 80 71 88 gtl 74 65 81 | gtl-raw 74/22 -66 | gtl-iso 69/30 -41 | gtl-tl 58/21 -52
+AQpool 40 n 855 : raw 180 167 191 iso 174 161 194 tl 184 166 201 giso 70 64 77 gtl 64 58 73 | gtl-raw 77/20 -77 | gtl-iso 72/28 -52 | gtl-tl 61/20 -59
+AQpool 80 n 851 : raw 178 166 195 iso 171 157 191 tl 183 163 200 giso 63 57 72 gtl 58 52 65 | gtl-raw 79/18 -94 | gtl-iso 74/25 -62 | gtl-tl 65/18 -68
+AQMD5_static 3c2b3640 (transcription verified)

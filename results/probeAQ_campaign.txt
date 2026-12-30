@@ -1,0 +1,12 @@
+Probe AQ campaign: 4 rounds with refitting, 189 assays; median |gap| x1000 with 95% bootstrap intervals; sgn/over order raw iso tl gtl; a-b: wins/losses of a against b and floor(log10 p)
+AQcamp 1 n 189 : raw 207 170 259 | iso 100 86 111 | tl 85 71 98 | giso 104 95 129 | gtl 93 78 107 | oracle 37 33 46
+AQcampsgn 1 : 199 83 9 41 | over 90 79 52 58 | tl-raw 70/30 -15 | tl-iso 57/43 -2 | gtl-tl 24/35 -2 | gtl-raw 68/29 -14
+AQcamp 2 n 189 : raw 184 159 209 | iso 103 86 117 | tl 73 64 93 | giso 103 89 116 | gtl 88 75 107 | oracle 45 40 50
+AQcampsgn 2 : 184 92 44 65 | over 90 88 68 77 | tl-raw 80/20 -21 | tl-iso 67/32 -7 | gtl-tl 16/44 -6 | gtl-raw 76/22 -17
+AQcamp 3 n 189 : raw 159 135 184 | iso 82 61 101 | tl 56 46 71 | giso 82 61 101 | gtl 75 54 84 | oracle 41 37 48
+AQcampsgn 3 : 159 74 36 61 | over 88 81 65 70 | tl-raw 78/22 -19 | tl-iso 68/32 -8 | gtl-tl 22/41 -4 | gtl-raw 76/21 -18
+AQcamp 4 n 189 : raw 140 123 180 | iso 92 73 104 | tl 83 62 94 | giso 88 73 102 | gtl 72 56 85 | oracle 44 35 53
+AQcampsgn 4 : 140 92 61 62 | over 93 88 79 84 | tl-raw 77/23 -15 | tl-iso 57/42 -3 | gtl-tl 28/31 -1 | gtl-raw 74/23 -15
+AQcamp 0 n 756 : raw 171 157 184 | iso 94 87 102 | tl 74 67 81 | giso 98 89 103 | gtl 80 75 88 | oracle 42 39 46
+AQcampsgn 0 : 170 87 41 59 | over 90 84 66 72 | tl-raw 76/24 -64 | tl-iso 62/37 -14 | gtl-tl 23/38 -7 | gtl-raw 73/24 -60
+AQMD5_campaign c1923a02 (transcription verified)
