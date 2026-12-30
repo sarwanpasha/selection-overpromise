@@ -1,5 +1,5 @@
 Probe AQ static: tail-linear recalibration as a first-class forecast on ProteinGym; x1000; triples are value with 95% bootstrap interval over assays
-AQabs order: raw lin iso tl tlc tr_aff pil_lin pil_iso pool giso gtl oracle; AQsgn order: raw iso tl gtl; a-b: wins/losses of a against b and floor(log10 p)
+order of AQabs columns: raw lin iso tl tlc tr_aff pil_lin pil_iso pool giso gtl oracle; AQsgn order: raw iso tl gtl; a-b: wins/losses of a against b and floor(log10 p)
 AQt1 n 198
 AQt1_raw med 175 147 204 | mabs 249 215 290 | dabs 175 149 204 | over 93
 AQt1_lin med 137 110 158 | mabs 200 172 232 | dabs 139 120 164 | over 89 | win 778 717 833 | vraw 78/22 -18
