@@ -1,0 +1,30 @@
+Probe AV -- optimizer-generated designs on UTR, held-out trained oracle
+alina, 5 seeds; the oracle is a deep ensemble on 30,000 held-out rows, rank correlation 0.321 and R squared 0.101, so the UTR gaps carry the oracle error; verified md5 AVMD5 50864985
+gaps are multiplied by 1000; triples are median, 25th, 75th percentile
+
+AVoracle utr rho 321 r2 101 cover 1000
+AV utr ridge smax 744 smed 688 off 594 novel 1000 cap 552 | raw -5 -41 3 | iso -260 -351 -249 | tl -202 -308 -134 | over 40 | isowin 0 tlwin 0
+AVp utr ridge 5 | raw -4 | giso 21 | gtl 21 | plin 19 piso 21 | gisowin 40 gtlwin 40
+AVp utr ridge 10 | raw -4 | giso -4 | gtl -4 | plin 25 piso 20 | gisowin 40 gtlwin 40
+AVp utr ridge 20 | raw -1 | giso -7 | gtl -7 | plin -7 piso 14 | gisowin 60 gtlwin 60
+AVp utr ridge 40 | raw -4 | giso -4 | gtl -4 | plin -9 piso 6 | gisowin 80 gtlwin 80
+AV utr gpw smax 708 smed 664 off 594 novel 1000 cap 496 | raw -169 -175 -111 | iso -249 -290 -241 | tl -267 -280 -144 | over 0 | isowin 0 tlwin 0
+AVp utr gpw 5 | raw -160 | giso -10 | gtl -10 | plin 5 piso 13 | gisowin 100 gtlwin 100
+AVp utr gpw 10 | raw -162 | giso -19 | gtl -19 | plin -19 piso 1 | gisowin 100 gtlwin 100
+AVp utr gpw 20 | raw -162 | giso 10 | gtl 10 | plin -5 piso 10 | gisowin 100 gtlwin 100
+AVp utr gpw 40 | raw -167 | giso 3 | gtl 3 | plin 3 piso 16 | gisowin 100 gtlwin 100
+AV utr ens smax 702 smed 664 off 594 novel 1000 cap 493 | raw 21 -11 54 | iso -241 -268 -232 | tl -158 -167 -130 | over 60 | isowin 0 tlwin 0
+AVp utr ens 5 | raw 19 | giso -9 | gtl -9 | plin 12 piso 6 | gisowin 60 gtlwin 60
+AVp utr ens 10 | raw 19 | giso -3 | gtl -3 | plin 2 piso 8 | gisowin 60 gtlwin 60
+AVp utr ens 20 | raw 24 | giso 13 | gtl 13 | plin 1 piso 16 | gisowin 60 gtlwin 60
+AVp utr ens 40 | raw 20 | giso -4 | gtl -4 | plin -1 piso 8 | gisowin 80 gtlwin 80
+AV utr coms smax 610 smed 565 off 594 novel 109 cap 275 | raw 617 576 659 | iso -15 -82 42 | tl 24 -55 138 | over 100 | isowin 100 tlwin 100
+AVp utr coms 5 | raw 583 | giso 16 | gtl 16 | plin 2 piso 19 | gisowin 100 gtlwin 100
+AVp utr coms 10 | raw 583 | giso -3 | gtl 2 | plin 7 piso 14 | gisowin 100 gtlwin 100
+AVp utr coms 20 | raw 584 | giso 1 | gtl 4 | plin 0 piso 14 | gisowin 100 gtlwin 100
+AVp utr coms 40 | raw 590 | giso 1 | gtl 14 | plin 7 piso 21 | gisowin 100 gtlwin 100
+AV utr roma smax 636 smed 597 off 594 novel 602 cap 357 | raw 972 893 987 | iso -97 -170 40 | tl -68 -107 97 | over 100 | isowin 100 tlwin 100
+AVp utr roma 5 | raw 935 | giso -22 | gtl -22 | plin -46 piso -3 | gisowin 100 gtlwin 100
+AVp utr roma 10 | raw 935 | giso -8 | gtl -8 | plin -15 piso -6 | gisowin 100 gtlwin 100
+AVp utr roma 20 | raw 935 | giso -2 | gtl -2 | plin -1 piso 20 | gisowin 100 gtlwin 100
+AVp utr roma 40 | raw 932 | giso -5 | gtl -5 | plin -6 piso 4 | gisowin 100 gtlwin 100

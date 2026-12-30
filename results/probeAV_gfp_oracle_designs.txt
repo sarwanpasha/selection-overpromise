@@ -1,0 +1,30 @@
+Probe AV -- optimizer-generated designs on GFP, held-out trained oracle
+alina, 3 seeds, 5000 offline rows; the oracle is a deep ensemble on 20,000 held-out rows, rank correlation 0.872 and R squared 0.930, scoring every design; verified md5 AVMD5 57878c02
+gaps are multiplied by 1000; triples are median, 25th, 75th percentile
+
+AVoracle gfp rho 872 r2 930 cover 1000
+AV gfp ridge smax -39 smed -250 off 737 novel 0 cap -394 | raw 8821 8678 9269 | iso 849 835 983 | tl 1138 -335 1806 | over 100 | isowin 100 tlwin 100
+AVp gfp ridge 5 | raw 8773 | giso -37 | gtl -37 | plin -134 piso -37 | gisowin 100 gtlwin 100
+AVp gfp ridge 10 | raw 8773 | giso -17 | gtl -17 | plin -81 piso -20 | gisowin 100 gtlwin 100
+AVp gfp ridge 20 | raw 8801 | giso -27 | gtl -27 | plin -25 piso 24 | gisowin 100 gtlwin 100
+AVp gfp ridge 40 | raw 8777 | giso -47 | gtl -47 | plin -57 piso 4 | gisowin 100 gtlwin 100
+AV gfp gpw smax 75 smed -73 off 737 novel 0 cap -175 | raw 894 873 936 | iso 459 418 707 | tl 61 28 318 | over 100 | isowin 100 tlwin 100
+AVp gfp gpw 5 | raw 890 | giso 33 | gtl 65 | plin 28 piso 33 | gisowin 100 gtlwin 100
+AVp gfp gpw 10 | raw 890 | giso 36 | gtl 22 | plin 22 piso 49 | gisowin 100 gtlwin 100
+AVp gfp gpw 20 | raw 883 | giso 11 | gtl 11 | plin 9 piso 25 | gisowin 100 gtlwin 100
+AVp gfp gpw 40 | raw 881 | giso -2 | gtl -2 | plin -2 piso 20 | gisowin 100 gtlwin 100
+AV gfp ens smax -75 smed -247 off 737 novel 0 cap -352 | raw 7465 4660 29010 | iso 973 767 1034 | tl 6058 3899 9854 | over 100 | isowin 100 tlwin 100
+AVp gfp ens 5 | raw 7450 | giso 50 | gtl 50 | plin -50 piso 50 | gisowin 100 gtlwin 100
+AVp gfp ens 10 | raw 7450 | giso 6 | gtl 6 | plin -5 piso 46 | gisowin 100 gtlwin 100
+AVp gfp ens 20 | raw 7445 | giso 4 | gtl 4 | plin 4 piso 26 | gisowin 100 gtlwin 100
+AVp gfp ens 40 | raw 7408 | giso -13 | gtl -13 | plin -15 piso 8 | gisowin 100 gtlwin 100
+AV gfp coms smax -143 smed -205 off 737 novel 0 cap -290 | raw 6102696 4191418 6928064 | iso 863 855 928 | tl -39918 -41870 1101332 | over 100 | isowin 100 tlwin 100
+AVp gfp coms 5 | raw 6084794 | giso 23 | gtl 23 | plin 6 piso 26 | gisowin 100 gtlwin 100
+AVp gfp coms 10 | raw 6084794 | giso 23 | gtl 23 | plin 13 piso 43 | gisowin 100 gtlwin 100
+AVp gfp coms 20 | raw 6083150 | giso 13 | gtl 13 | plin 8 piso 31 | gisowin 100 gtlwin 100
+AVp gfp coms 40 | raw 6075167 | giso 3 | gtl 3 | plin -2 piso 30 | gisowin 100 gtlwin 100
+AV gfp roma smax 4 smed -43 off 737 novel 0 cap -123 | raw -264082169 -328504592 -63355058 | iso 111 90 618 | tl 69 -6926 90 | over 33 | isowin 100 tlwin 100
+AVp gfp roma 5 | raw -261564109 | giso 5 | gtl 5 | plin 18 piso 13 | gisowin 100 gtlwin 100
+AVp gfp roma 10 | raw -261564109 | giso -9 | gtl -9 | plin -4 piso 14 | gisowin 100 gtlwin 100
+AVp gfp roma 20 | raw -261710939 | giso -3 | gtl -3 | plin -3 piso 1 | gisowin 100 gtlwin 100
+AVp gfp roma 40 | raw -261883953 | giso 6 | gtl 6 | plin 6 piso 9 | gisowin 100 gtlwin 100

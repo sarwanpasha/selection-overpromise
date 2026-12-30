@@ -1,0 +1,30 @@
+Probe AU -- best-of-n within a prompt, second reward model family
+OpenAssistant/reward-model-deberta-v3-large-v2 (304M, DeBERTa-v3, pairwise) on HelpSteer.
+Its model card lists its training data as webgpt_comparisons, summarize_from_feedback,
+instruct-synthetic-prompt-responses and Anthropic hh-rlhf; HelpSteer and HelpSteer2 are not
+among them. Skywork-Reward-V2 is trained on SynPref-40M, whose seed set
+Skywork-Reward-Preference-80K-v0.2 is drawn from HelpSteer2 among other sources, so that
+family is not clean with respect to these ratings and this one is.
+alina, 4000 responses, 20 seeds; gaps are multiplied by 1000.
+Fields: rho (across prompts), rho_within (median within-prompt), cap (realized/ceiling),
+then for each forecast the median gap and the percent of seeds closer than the raw reward.
+Forecasts: raw, global isotonic, global tail-linear, then prompt-conditional ridge (pcr),
+isotonic in the within-prompt deviation (pciso), tail-linear in the deviation (pctl), and
+the same prompt-conditional ridge fitted on the evaluation prompts themselves (orc).
+
+AU helpsteer deberta-v3-large-v2 helpfulness within rho 244 rhow 258 cap 204 | raw -64 0 | iso -63 30 | tl -80 30 | pcr 116 25 | pciso 130 35 | pctl 76 35 | orc 157 5
+AU helpsteer deberta-v3-large-v2 helpfulness within_rand rho 244 rhow 258 cap 16 | raw -5 0 | iso -16 45 | tl -26 40 | pcr -30 30 | pciso -3 35 | pctl -13 45 | orc -3 50
+AU helpsteer deberta-v3-large-v2 helpfulness within_n n2 rho 244 rhow 258 cap 276 | raw -108 0 | iso -116 40 | tl -129 40 | pcr 43 50 | pciso 104 50 | pctl 50 50 | orc 112 55
+AU helpsteer deberta-v3-large-v2 helpfulness within_n n4 rho 244 rhow 258 cap 260 | raw -139 0 | iso -128 55 | tl -141 50 | pcr 96 60 | pciso 28 85 | pctl -16 95 | orc 123 65
+AU helpsteer deberta-v3-large-v2 helpfulness pool n2 rho 244 rhow 258 cap 320 | raw -52 0 | iso -50 40 | tl -55 30 | pcr -33 45 | pciso -13 30 | pctl -38 50 | orc -32 70
+AU helpsteer deberta-v3-large-v2 helpfulness pool n4 rho 244 rhow 258 cap 329 | raw -25 0 | iso -28 45 | tl -39 50 | pcr -59 45 | pciso -30 40 | pctl -53 40 | orc -22 85
+AU helpsteer deberta-v3-large-v2 helpfulness pool n8 rho 244 rhow 258 cap 321 | raw 35 0 | iso -2 35 | tl -26 40 | pcr -36 50 | pciso 28 30 | pctl 1 40 | orc 14 65
+AU helpsteer deberta-v3-large-v2 correctness within rho 248 rhow 258 cap 211 | raw -71 0 | iso -23 50 | tl -36 50 | pcr 153 15 | pciso 125 25 | pctl 72 50 | orc 164 10
+AU helpsteer deberta-v3-large-v2 correctness within_rand rho 248 rhow 258 cap 0 | raw 7 0 | iso 34 25 | tl 19 30 | pcr 18 30 | pciso 30 30 | pctl 2 40 | orc -3 60
+AU helpsteer deberta-v3-large-v2 correctness within_n n2 rho 248 rhow 258 cap 273 | raw -133 0 | iso -47 60 | tl -65 55 | pcr 111 55 | pciso 142 40 | pctl 84 60 | orc 89 65
+AU helpsteer deberta-v3-large-v2 correctness within_n n4 rho 248 rhow 258 cap 259 | raw -111 0 | iso -89 65 | tl -104 60 | pcr 144 40 | pciso 45 75 | pctl -3 75 | orc 135 55
+AU helpsteer deberta-v3-large-v2 correctness pool n2 rho 248 rhow 258 cap 333 | raw -63 0 | iso 15 60 | tl -9 45 | pcr -10 40 | pciso -3 50 | pctl -28 50 | orc -31 85
+AU helpsteer deberta-v3-large-v2 correctness pool n4 rho 248 rhow 258 cap 326 | raw -13 0 | iso 5 40 | tl -16 55 | pcr -27 50 | pciso -2 50 | pctl -30 45 | orc -19 70
+AU helpsteer deberta-v3-large-v2 correctness pool n8 rho 248 rhow 258 cap 328 | raw 45 0 | iso 16 55 | tl -7 45 | pcr -18 55 | pciso 46 45 | pctl 14 45 | orc 15 75
+
+AUMD5 (compressed block) 7641b4da

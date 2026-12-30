@@ -1,0 +1,30 @@
+Probe AV -- optimizer-generated designs on TF-Bind-10, exact lookup oracle
+alina, 5 seeds, evolutionary search, 6,000,000 measured 10-mers; verified md5 AVMD5 713b5b45
+gaps are multiplied by 1000; triples are median, 25th, 75th percentile
+
+AVoracle tfbind10 rho 1000 r2 1000 cover 1000
+AV tfbind10 ridge smax 595 smed 491 off 468 novel 750 cap 136 | raw -100 -104 -91 | iso -88 -112 -55 | tl -119 -145 -116 | over 0 | isowin 60 tlwin 0
+AVp tfbind10 ridge 5 | raw -98 | giso -12 | gtl -12 | plin -6 piso 11 | gisowin 80 gtlwin 60
+AVp tfbind10 ridge 10 | raw -98 | giso -12 | gtl -12 | plin 1 piso 12 | gisowin 100 gtlwin 100
+AVp tfbind10 ridge 20 | raw -102 | giso -10 | gtl -10 | plin -26 piso 19 | gisowin 100 gtlwin 100
+AVp tfbind10 ridge 40 | raw -105 | giso -7 | gtl -7 | plin -2 piso 13 | gisowin 100 gtlwin 100
+AV tfbind10 gpw smax 613 smed 490 off 468 novel 719 cap 134 | raw -112 -118 -98 | iso -84 -88 -70 | tl -131 -144 -113 | over 0 | isowin 80 tlwin 20
+AVp tfbind10 gpw 5 | raw -109 | giso -22 | gtl 29 | plin 29 piso -23 | gisowin 60 gtlwin 60
+AVp tfbind10 gpw 10 | raw -109 | giso -26 | gtl -18 | plin -18 piso 7 | gisowin 60 gtlwin 60
+AVp tfbind10 gpw 20 | raw -110 | giso 18 | gtl 18 | plin 38 piso 35 | gisowin 60 gtlwin 60
+AVp tfbind10 gpw 40 | raw -114 | giso -2 | gtl -2 | plin 0 piso 11 | gisowin 100 gtlwin 100
+AV tfbind10 ens smax 610 smed 487 off 468 novel 727 cap 141 | raw -73 -73 -69 | iso -85 -108 -52 | tl -136 -158 -104 | over 0 | isowin 40 tlwin 20
+AVp tfbind10 ens 5 | raw -70 | giso -47 | gtl -7 | plin 10 piso 5 | gisowin 80 gtlwin 80
+AVp tfbind10 ens 10 | raw -70 | giso -2 | gtl 8 | plin 6 piso 20 | gisowin 100 gtlwin 100
+AVp tfbind10 ens 20 | raw -76 | giso -29 | gtl -26 | plin -26 piso 19 | gisowin 100 gtlwin 100
+AVp tfbind10 ens 40 | raw -70 | giso 15 | gtl 15 | plin 15 piso 23 | gisowin 100 gtlwin 100
+AV tfbind10 coms smax 637 smed 485 off 468 novel 594 cap 124 | raw 152 147 181 | iso -93 -111 -23 | tl -173 -206 -122 | over 100 | isowin 80 tlwin 60
+AVp tfbind10 coms 5 | raw 165 | giso 16 | gtl 16 | plin 43 piso 43 | gisowin 100 gtlwin 100
+AVp tfbind10 coms 10 | raw 163 | giso -27 | gtl -13 | plin -8 piso 15 | gisowin 80 gtlwin 100
+AVp tfbind10 coms 20 | raw 139 | giso -27 | gtl -62 | plin -46 piso -29 | gisowin 80 gtlwin 100
+AVp tfbind10 coms 40 | raw 136 | giso -26 | gtl -18 | plin -29 piso 9 | gisowin 100 gtlwin 100
+AV tfbind10 roma smax 645 smed 480 off 468 novel 602 cap 130 | raw 261 248 305 | iso -50 -108 -45 | tl -194 -204 -187 | over 100 | isowin 100 tlwin 100
+AVp tfbind10 roma 5 | raw 267 | giso -47 | gtl -47 | plin -24 piso 11 | gisowin 100 gtlwin 80
+AVp tfbind10 roma 10 | raw 267 | giso -47 | gtl -54 | plin -60 piso 48 | gisowin 100 gtlwin 100
+AVp tfbind10 roma 20 | raw 267 | giso -42 | gtl -39 | plin -29 piso 20 | gisowin 100 gtlwin 100
+AVp tfbind10 roma 40 | raw 265 | giso -20 | gtl -20 | plin 7 piso 37 | gisowin 100 gtlwin 100

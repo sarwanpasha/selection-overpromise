@@ -1,0 +1,37 @@
+Probe AT -- equal-budget pilot comparison, standard calibration baselines,
+cross-fitted calibration slices, and a locked holdout. ProteinGym substitutions.
+alina, 5 seeds per assay, K in (10, 20, 50); gaps are multiplied by 1000 and are
+(forecast - realized) / ceiling, aggregated as the median over assays.
+
+ATbase: |gap| median, signed gap median, percent of assays beating the reported score.
+ATtlwin: percent of assays on which tail-linear is closer than the named forecast.
+ATcrossfit: calibration slice taken as out-of-fold predictions from a 5-fold split of
+  the whole training set instead of the last 30% in order.
+ATknotdev: |gap| of the tail-linear knot quantile, development half only.
+ATlocked: method frozen on the development half, scored once on the locked half.
+ATbudget: the same m measurements used for the forecast (fore_*, pilmean) or added to
+  the training set with the surrogate refitted and the batch reselected (refit_*);
+  cap is realized/ceiling, capwin the percent of assays where refitting gives the
+  better batch, gapwin the percent where the pilot forecast is closer than refit_tl.
+
+ATbase rand n 191 | raw 170 170 0 | lin 119 119 67 | iso 52 49 78 | tl 33 5 83 | platt 73 37 74 | beta 163 163 51 | loclin 38 10 82 | qreg 164 163 44
+ATtlwin rand | raw 83 | lin 81 | iso 69 | platt 71 | beta 83 | loclin 50 | qreg 88
+ATcrossfit rand n 191 | iso 52 49 | tl 33 5 | cf_iso 30 12 | cf_tl 32 -24 | cftlwin 49
+ATbase low n 190 | raw 144 -126 0 | lin 156 -143 34 | iso 261 -261 16 | tl 265 -265 13 | platt 296 -296 11 | beta 211 -211 35 | loclin 270 -270 11 | qreg 124 -100 65
+ATtlwin low | raw 13 | lin 11 | iso 41 | platt 63 | beta 14 | loclin 55 | qreg 11
+ATcrossfit low n 190 | iso 261 -261 | tl 265 -265 | cf_iso 268 -268 | cf_tl 265 -265 | cftlwin 57
+ATknotdev n 97 | 50 56 | 60 50 | 70 40 | 80 30 | 90 39
+ATlocked frozen knot 80 estimator tl | dev n 97 locked n 94 | raw 163 | frozen 41 0 | win 82 | iso 46
+ATlockedall | iso 46 | tl 41 | lin 115 | platt 72 | beta 164 | loclin 39 | qreg 158
+ATbudget rand m 5 n 191 | fore_raw 170 | fore_tl 33 | fore_gtl 51 | pilmean 702 | refit_raw 168 | refit_tl 35 | cap 591 | cap_refit 593 | capwin 45 | gapwin 39
+ATbudget rand m 10 n 191 | fore_raw 170 | fore_tl 34 | fore_gtl 52 | pilmean 715 | refit_raw 168 | refit_tl 34 | cap 591 | cap_refit 595 | capwin 51 | gapwin 39
+ATbudget rand m 20 n 190 | fore_raw 173 | fore_tl 34 | fore_gtl 41 | pilmean 741 | refit_raw 161 | refit_tl 37 | cap 591 | cap_refit 599 | capwin 52 | gapwin 46
+ATbudget rand m 40 n 190 | fore_raw 167 | fore_tl 33 | fore_gtl 37 | pilmean 746 | refit_raw 155 | refit_tl 34 | cap 589 | cap_refit 601 | capwin 58 | gapwin 53
+ATbudget rand m 80 n 190 | fore_raw 162 | fore_tl 31 | fore_gtl 38 | pilmean 762 | refit_raw 153 | refit_tl 34 | cap 593 | cap_refit 615 | capwin 64 | gapwin 48
+ATbudget low m 5 n 190 | fore_raw 143 | fore_tl 265 | fore_gtl 51 | pilmean 34 | refit_raw 145 | refit_tl 275 | cap 590 | cap_refit 605 | capwin 76 | gapwin 99
+ATbudget low m 10 n 190 | fore_raw 144 | fore_tl 265 | fore_gtl 37 | pilmean 27 | refit_raw 144 | refit_tl 288 | cap 589 | cap_refit 621 | capwin 79 | gapwin 99
+ATbudget low m 20 n 190 | fore_raw 147 | fore_tl 268 | fore_gtl 29 | pilmean 30 | refit_raw 147 | refit_tl 299 | cap 590 | cap_refit 642 | capwin 86 | gapwin 99
+ATbudget low m 40 n 189 | fore_raw 145 | fore_tl 270 | fore_gtl 22 | pilmean 33 | refit_raw 135 | refit_tl 305 | cap 590 | cap_refit 662 | capwin 89 | gapwin 100
+ATbudget low m 80 n 179 | fore_raw 148 | fore_tl 270 | fore_gtl 23 | pilmean 30 | refit_raw 127 | refit_tl 330 | cap 574 | cap_refit 691 | capwin 92 | gapwin 100
+
+ATMD5 41060956
